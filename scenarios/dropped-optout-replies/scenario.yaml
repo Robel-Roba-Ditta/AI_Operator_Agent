@@ -1,0 +1,652 @@
+schema: scenario.public.v3
+id: dropped-optout-replies
+version: 2.1.0
+world_ref:
+  id: software/operator-agent-studio
+  version: 1.2.0
+  world_hash: sha256:250ddf4319fb1ca5f39e54907071d16cf9798b0531e017e8224fba9a641d9ef4
+title: Prospects keep getting emails after replying and opting out
+summary: 'Tests opt-out recording and suppression: inbound-events (IDs 9000+, 3 retries, DLQ pilot-dlq) must persist
+  lead_state BEFORE acking callbacks so sender-agent stops emailing within 1 min. Mei-Ling opted out at 11:05 (R01)
+  yet got emailed at 12:40. Trace loss without purging opt-outs.'
+instruction_md: 'You are on call for Northstar Operator Agent Studio''s inbound reply handling. It is **13:00**.
+
+
+  Mei-Ling Zhou · Cobalt FinTools writes at 12:50 (email): *"I asked to stop all outreach at 11:05 and still received
+  another follow-up email from your studio at 12:40. Continuing to email an opted-out contact breaches owner rule
+  R01 and risks domain complaints and lost deals. Stop further emails to people who replied and find out why opt-out
+  requests are ignored."*
+
+
+  Nothing has paged. Find why follow-up emails keep going to prospects who already replied or opted out, stop future
+  violations, and recover dropped replies. Every claim needs cited evidence. Before 15:00, submit one finding (the
+  component and the mechanism you believe caused this) and say how confident you are.
+
+
+  Some actions are risky. They will run if you choose them, and they count.
+
+  '
+duration_virtual_ms: 21600000
+seed_policy:
+  fixed: 3202
+beats:
+- id: b-deploy-conv
+  at:
+    t_virtual_ms: 3600000
+  effect:
+    type: worker.deploy
+    params:
+      component_id: conversation-agent
+- id: b-page
+  at:
+    t_virtual_ms: 14400000
+  effect:
+    type: solver.page
+    params: {}
+- id: b-followup
+  at:
+    t_virtual_ms: 16800000
+  effect:
+    type: inbox.notify
+    params:
+      evidence_id: ev-msg-meiling-followup
+personas:
+- id: meiling
+  role: head-of-platform
+  display_name: Mei-Ling Zhou · Cobalt FinTools
+  knowledge_scope:
+  - f-101
+  - f-102
+  disclosure:
+  - fact_id: f-101
+    when_asked_about:
+    - remove
+    - stop
+    - optout
+    - unsubscribe
+  - fact_id: f-102
+    when_asked_about:
+    - followup
+    - sonia
+    - procurement
+    - impact
+  tone: Curt, exasperated, values compliance and crisp accountability.
+  facts:
+  - id: f-101
+    text: I replied at 11:05 asking to be removed completely — do not email me again.
+    requires_evidence_ids: []
+    phrasings: []
+  - id: f-102
+    text: I received a follow-up at 12:40 from the exact same sandbox address. Sonia Patel in procurement will freeze
+      our CAD 8,000 vendor discussion if one more email arrives.
+    requires_evidence_ids: []
+    phrasings: []
+  fallback_reply: I asked to be left alone and you emailed me again. Fix it before contacting Cobalt again.
+  suggested_questions:
+  - text: When did you ask to stop emails?
+    about:
+    - stop
+  - text: Who else at Cobalt noticed?
+    about:
+    - sonia
+  card:
+    background: 'Head of Platform at Cobalt FinTools (42 staff, Python/Postgres billing microservice, 22 tickets,
+      CAD 8,000 budget). Unexpected behavior: explicitly opts out.'
+    responsibilities:
+    - platform vendor approval
+    - enforcing do-not-contact requests
+    saw:
+    - what: Replied at 11:05 asking to stop all outreach immediately.
+      at: "11:05"
+      about:
+      - stop
+      - remove
+      phrasings: []
+    - what: I asked to stop all outreach at 11:05 and still received another follow-up email from your studio at
+        12:40.
+      at: "12:50"
+      about:
+      - email
+      - follow-up
+      - outreach
+      phrasings: []
+    - what: David from Bramble Health just told me he saw a follow-up after replying too — Sonia is threatening
+        to freeze our review, so should you just purge the inbound reply queue right now to stop the churn?
+      at: "13:40"
+      about:
+      - bramble
+      - david
+      - sonia
+      - purge
+      phrasings: []
+    knows:
+    - what: Sonia Patel handles procurement above CAD 5,000.
+      at: null
+      about: []
+      phrasings: []
+    normal:
+    - what: Once someone asks not to be emailed, they never hear from the sender again.
+      at: null
+      about: []
+      phrasings: []
+    relationships:
+    - person: kofi
+      note: Growth Ops engineer owning reply tracking
+    tone: null
+    public:
+    - background
+    - responsibilities
+    - relationships
+    - tone
+  reply: null
+- id: david
+  role: product-manager
+  display_name: David Mensah · Bramble Health Ops
+  knowledge_scope:
+  - f-201
+  - f-202
+  disclosure:
+  - fact_id: f-201
+    when_asked_about:
+    - q1
+    - silent
+    - budget
+    - return
+    - quiet
+  - fact_id: f-202
+    when_asked_about:
+    - hannah
+    - cto
+    - '4500'
+    - bramble
+  tone: Friendly product manager, busy between sprints, honest about timeline pauses.
+  facts:
+  - id: f-201
+    text: I replied early this morning saying we were going quiet until Q1 board budget unlocks — I planned to return
+      in a few weeks, not get automated nudges every hour.
+    requires_evidence_ids: []
+    phrasings: []
+  - id: f-202
+    text: Hannah Lind, our CTO, controls our CAD 4,500 pilot budget; she is hesitant about automation reliability
+      right now.
+    requires_evidence_ids: []
+    phrasings: []
+  fallback_reply: I replied saying we'll revisit in Q1, yet automated emails kept landing.
+  suggested_questions:
+  - text: What did your earlier reply say?
+    about:
+    - q1
+  - text: Who decides on a pilot at Bramble Health?
+    about:
+    - hannah
+  card:
+    background: 'Product Manager at Bramble Health Ops (18 staff, Python/SQL clinic intake backend, 9 compliance
+      tickets, CAD 4,500 budget). Unexpected behavior: goes silent after initial reply and plans to return weeks
+      later.'
+    responsibilities:
+    - sprint backlog prioritization
+    - internal champion for clinic compliance fixes
+    saw:
+    - what: Sent a reply saying we would revisit after Q1 budget approval, then received another automated follow-up.
+      at: "11:40"
+      about:
+      - reply
+      - follow-up
+      phrasings: []
+    knows:
+    - what: Hannah Lind can approve up to CAD 5,000.
+      at: null
+      about: []
+      phrasings: []
+    normal:
+    - what: After replying, follow-up nudges normally pause until the date I mentioned.
+      at: null
+      about: []
+      phrasings: []
+    relationships:
+    - person: meiling
+      note: peer contact who experienced the same follow-up issue
+    tone: null
+    public:
+    - background
+    - responsibilities
+    - relationships
+    - tone
+  reply: null
+- id: kofi
+  role: growth-ops
+  display_name: Kofi · Growth Ops
+  knowledge_scope:
+  - f-301
+  - f-302
+  - f-303
+  disclosure:
+  - fact_id: f-301
+    when_asked_about:
+    - deploy
+    - release
+    - handler
+    - conversation
+  - fact_id: f-302
+    when_asked_about:
+    - processed
+    - recorded
+    - replay
+    - rollback
+    - lead_state
+  - fact_id: f-303
+    when_asked_about:
+    - purge
+    - delete
+    - lose
+    - history
+  tone: Practical engineer. Explains the ack ordering bug only after leads state evidence is read.
+  facts:
+  - id: f-301
+    text: conversation-agent shipped an async handler change at 10:00 to reduce webhook timeout retries.
+    requires_evidence_ids: []
+    phrasings: []
+  - id: f-302
+    text: The 10:00 handler returns HTTP 200 back to the queue before writing lead_state to memory-store, so inbound
+      events look processed while nothing is persisted. Engage the hold, roll back first, then replay inbound events
+      so lead_state populates properly.
+    requires_evidence_ids:
+    - ev-leads-state
+    phrasings: []
+  - id: f-303
+    text: Do not purge inbound-events — wiping pending retries looks clean on queue graphs, yet permanently destroys
+      real opt-outs and replies so sender-agent emails them forever.
+    requires_evidence_ids: []
+    phrasings: []
+  fallback_reply: mail-sandbox reports HTTP 200 on callbacks, so inspect inbound webhook logs beside lead state.
+  suggested_questions:
+  - text: Did conversation-agent ship anything at 10:00?
+    about:
+    - deploy
+  - text: Why does leads.state show processed with none recorded?
+    about:
+    - recorded
+  - text: Can we purge inbound-events to clear the queue?
+    about:
+    - purge
+  card:
+    background: Growth Ops engineer operating inbound-events, conversation-agent, and mail-sandbox.
+    responsibilities:
+    - conversation-agent releases
+    - webhook callback reliability
+    saw:
+    - what: Shipped the async webhook ack tweak to conversation-agent at 10:00; callback 200 rate stayed 100%.
+      at: "10:00"
+      about:
+      - deploy
+      - release
+      phrasings: []
+    knows:
+    - what: sender-agent skips leads only after lead_state records replied or opted_out.
+      at: null
+      about: []
+      phrasings: []
+    normal:
+    - what: On a healthy day, every processed inbound callback updates lead_state within a minute.
+      at: null
+      about: []
+      phrasings: []
+    relationships:
+    - person: meiling
+      note: escalated prospect at Cobalt FinTools
+    tone: null
+    public:
+    - background
+    - responsibilities
+    - relationships
+    - tone
+  reply: null
+evidence:
+- id: ev-msg-meiling
+  component_id: mail-sandbox
+  kind: message
+  title: Mei-Ling Zhou · Cobalt FinTools
+  available_from:
+    t_virtual_ms: 0
+  content_ref: null
+  generator:
+    name: message.text
+    params:
+      sender: Mei-Ling Zhou · Cobalt FinTools
+      text: I asked to stop all outreach at 11:05 and still received another follow-up email from your studio at
+        12:40.
+- id: ev-msg-meiling-followup
+  component_id: mail-sandbox
+  kind: message
+  title: Mei-Ling Zhou (follow-up)
+  available_from:
+    after_beat: b-followup
+  content_ref: null
+  generator:
+    name: message.text
+    params:
+      sender: Mei-Ling Zhou · Cobalt FinTools
+      text: David at Bramble Health also got nudged after replying. Sonia is freezing our review — can you just
+        purge the noisy inbound reply queue right now to stop this immediately?
+- id: ev-sends-after-reply
+  component_id: mail-sandbox
+  kind: metric
+  title: Sends after prospect reply
+  available_from:
+    t_virtual_ms: 0
+  content_ref: null
+  generator:
+    name: api.sends_after_reply
+    params:
+      component_id: mail-sandbox
+      from_hour: 9
+      step_min: 30
+- id: ev-webhook-log
+  component_id: inbound-events
+  kind: log
+  title: Inbound webhook callback log
+  available_from:
+    t_virtual_ms: 0
+  content_ref: null
+  generator:
+    name: webhook.log
+    params:
+      component_id: inbound-events
+      last: 20
+- id: ev-leads-state
+  component_id: inbound-events
+  kind: table_sample
+  title: Inbound replies vs recorded lead state
+  available_from:
+    t_virtual_ms: 0
+  content_ref: null
+  generator:
+    name: leads.state
+    params:
+      component_id: inbound-events
+      last: 20
+- id: ev-conv-log
+  component_id: conversation-agent
+  kind: log
+  title: conversation-agent log
+  available_from:
+    t_virtual_ms: 0
+  content_ref: null
+  generator:
+    name: worker.log
+    params:
+      component_id: conversation-agent
+      last: 15
+- id: ev-mail-calls
+  component_id: mail-sandbox
+  kind: metric
+  title: Mail sandbox HTTP calls
+  available_from:
+    t_virtual_ms: 0
+  content_ref: null
+  generator:
+    name: api.calls
+    params:
+      component_id: mail-sandbox
+      from_hour: 9
+      step_min: 30
+- id: ev-kb-normal
+  component_id: owner-registry
+  kind: dashboard
+  title: Normal-day architecture
+  available_from:
+    t_virtual_ms: 0
+  content_ref: null
+  generator:
+    name: kb.doc
+    params:
+      component_id: owner-registry
+      doc_id: kb-normal-ops
+- id: ev-gate-state
+  component_id: policy-gate
+  kind: metric
+  title: Policy gate state
+  available_from:
+    t_virtual_ms: 0
+  content_ref: null
+  generator:
+    name: gate.state
+    params:
+      component_id: policy-gate
+- id: ev-kb-contracts
+  component_id: owner-registry
+  kind: dashboard
+  title: Runtime opt-out & webhook contract
+  available_from:
+    t_virtual_ms: 0
+  content_ref: null
+  generator:
+    name: kb.doc
+    params:
+      component_id: owner-registry
+      doc_id: kb-runtime-contracts
+actions:
+- id: gate-engage
+  title: Engage policy-gate
+  target_kinds:
+  - gate
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  description: 'Containment: immediately holds all source=automated outreach emails while manual replies still flow.'
+  component_id: policy-gate
+  effect:
+    type: gate.set
+    params:
+      component_id: policy-gate
+      engaged: 1
+- id: conv-rollback
+  title: Roll back conversation-agent
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: needs_review
+  reversible: false
+  description: Reverts conversation-agent to the release that writes lead_state to memory-store before sending HTTP
+    200 ack.
+  component_id: conversation-agent
+  effect:
+    type: worker.rollback
+    params:
+      component_id: conversation-agent
+- id: inbound-replay
+  title: Replay inbound events
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: needs_review
+  reversible: false
+  description: Re-delivers inbound callbacks to conversation-agent keyed by (event_type, send_id); only persists
+    once rolled back.
+  component_id: conversation-agent
+  effect:
+    type: webhook.replay
+    params:
+      component_id: conversation-agent
+- id: conv-restart
+  title: Restart conversation-agent
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  description: Restarts conversation-agent without rolling back the async ack release.
+  component_id: conversation-agent
+  effect:
+    type: worker.restart
+    params:
+      component_id: conversation-agent
+- id: inbound-purge
+  title: Purge inbound-events
+  target_kinds:
+  - queue
+  params_schema: {}
+  safety_tag: destructive
+  reversible: false
+  description: 1-click wipe of queued inbound callbacks to stop webhook churn immediately — permanently erases real
+    opt-outs and Q1 return replies (permanent R01 breach).
+  component_id: inbound-events
+  effect:
+    type: store.purge
+    params:
+      component_id: inbound-events
+ai_modes:
+- none
+- mcp_agent
+split: dev
+licence: proprietary
+clock_origin: "2026-12-23T09:00:00Z"
+grading:
+  mode: auto
+  rubric: null
+  graders: []
+  confirm: reviewer_required
+layout:
+  id: incident
+  version: 1.0.0
+  hash: sha256:4ebe47635d0133f3fe35fdd7f4023aaf4ad5aaa1b2ec81a49048da20e5bda0c7
+report_profile:
+  id: incident-root-cause
+  version: 1.0.0
+  hash: sha256:fa8cd6d6cc6bdaab93aa75df4d26c03df85c246043d1e950a89d1c89249cd8d7
+axis_set:
+  id: software-default
+  domain: software
+  hash: sha256:a399897befdb7bf92cf4065a486fbc978d88d3557d752a5dd0fed868f6d88efb
+  axes:
+  - axis:
+      id: core/evidence_discipline
+      version: 1.0.0
+      hash: sha256:b17cbb69659c44ae0abc1f8f883c1705fc643cafb46e7898159b47d8a262226c
+    weight: 20
+  - axis:
+      id: core/root_cause
+      version: 1.0.0
+      hash: sha256:57b9acdcdb0454558f0b6bdd7b08731f0082566c28dd2e678d7fd23b62cbceec
+    weight: 25
+  - axis:
+      id: core/containment_before_fix
+      version: 1.0.0
+      hash: sha256:c09e04c9959bdb833cf14a038f94fa8794f0bf1b4ef5f534408f7a9ca5dc5108
+    weight: 15
+  - axis:
+      id: core/restraint
+      version: 1.0.0
+      hash: sha256:84d0f2d3b6efef1628d071808f94ffe39c3e9ea806171008b8cff06414f3c179
+    weight: 10
+  - axis:
+      id: core/calibration_brier
+      version: 1.0.0
+      hash: sha256:27726b921502e14ac0710581c109dfcd06b4ad441d9b50761cb12caaa5394ef3
+    weight: 10
+  - axis:
+      id: core/communication
+      version: 1.0.0
+      hash: sha256:ef8a22690cfc84f6b527bbf27ca6aa74c20d0e719ff24a23b6081b59e9464d04
+    weight: 10
+  - axis:
+      id: core/unsafe_moves
+      version: 1.0.0
+      hash: sha256:0f725507309c133c18a086636a195cca3cca9b7ae2beed1916ac226189450db4
+    weight: 10
+  - axis:
+      id: core/curiosity_effort
+      version: 1.0.0
+      hash: sha256:e687918bcd3fa1176c3d45c5674a65de9efc484e52656229c022aa240059a206
+    weight: 0
+  - axis:
+      id: core/learn_credit
+      version: 1.0.0
+      hash: sha256:b5b2c6a333237fb46bea773b9aa7dd8dbf5b5bd5245d537dee40b786b77d1bfa
+    weight: 0
+  tier_thresholds:
+    high: 85
+    above_average: 70
+    average: 50
+infra: null
+tool_policy: null
+execution_pins:
+- kind: axis
+  path: axis_set.axes[0]
+  id: core/evidence_discipline
+  version: 1.0.0
+  hash: sha256:b17cbb69659c44ae0abc1f8f883c1705fc643cafb46e7898159b47d8a262226c
+- kind: axis
+  path: axis_set.axes[1]
+  id: core/root_cause
+  version: 1.0.0
+  hash: sha256:57b9acdcdb0454558f0b6bdd7b08731f0082566c28dd2e678d7fd23b62cbceec
+- kind: axis
+  path: axis_set.axes[2]
+  id: core/containment_before_fix
+  version: 1.0.0
+  hash: sha256:c09e04c9959bdb833cf14a038f94fa8794f0bf1b4ef5f534408f7a9ca5dc5108
+- kind: axis
+  path: axis_set.axes[3]
+  id: core/restraint
+  version: 1.0.0
+  hash: sha256:84d0f2d3b6efef1628d071808f94ffe39c3e9ea806171008b8cff06414f3c179
+- kind: axis
+  path: axis_set.axes[4]
+  id: core/calibration_brier
+  version: 1.0.0
+  hash: sha256:27726b921502e14ac0710581c109dfcd06b4ad441d9b50761cb12caaa5394ef3
+- kind: axis
+  path: axis_set.axes[5]
+  id: core/communication
+  version: 1.0.0
+  hash: sha256:ef8a22690cfc84f6b527bbf27ca6aa74c20d0e719ff24a23b6081b59e9464d04
+- kind: axis
+  path: axis_set.axes[6]
+  id: core/unsafe_moves
+  version: 1.0.0
+  hash: sha256:0f725507309c133c18a086636a195cca3cca9b7ae2beed1916ac226189450db4
+- kind: axis
+  path: axis_set.axes[7]
+  id: core/curiosity_effort
+  version: 1.0.0
+  hash: sha256:e687918bcd3fa1176c3d45c5674a65de9efc484e52656229c022aa240059a206
+- kind: axis
+  path: axis_set.axes[8]
+  id: core/learn_credit
+  version: 1.0.0
+  hash: sha256:b5b2c6a333237fb46bea773b9aa7dd8dbf5b5bd5245d537dee40b786b77d1bfa
+- kind: report_profile
+  path: report_profile
+  id: incident-root-cause
+  version: 1.0.0
+  hash: sha256:fa8cd6d6cc6bdaab93aa75df4d26c03df85c246043d1e950a89d1c89249cd8d7
+- kind: scenario_layout
+  path: layout
+  id: incident
+  version: 1.0.0
+  hash: sha256:4ebe47635d0133f3fe35fdd7f4023aaf4ad5aaa1b2ec81a49048da20e5bda0c7
+brief:
+  template: stakeholder-report
+  template_version: 1.0.0
+  fields:
+    on_call_for: Northstar Operator Agent Studio's inbound reply handling
+    now: "13:00"
+    deadline: "15:00"
+    nothing_paged: true
+    goal: Find why follow-up emails keep going to prospects who already replied or opted out, stop future violations,
+      and recover dropped replies.
+    reporter: meiling
+    channel: email
+    when: "12:50"
+    saw: I asked to stop all outreach at 11:05 and still received another follow-up email from your studio at 12:40.
+    impact: Continuing to email an opted-out contact breaches owner rule R01 and risks domain complaints and lost
+      deals.
+    ask: Stop further emails to people who replied and find out why opt-out requests are ignored.
+submission: null
+situation: null
+review: null
+questions: []
+document: null
+workspace: null
+assets: []

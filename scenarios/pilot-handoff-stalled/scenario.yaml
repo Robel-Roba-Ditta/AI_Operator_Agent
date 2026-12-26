@@ -1,0 +1,722 @@
+schema: scenario.public.v3
+id: pilot-handoff-stalled
+version: 2.1.0
+world_ref:
+  id: software/operator-agent-studio
+  version: 1.2.0
+  world_hash: sha256:250ddf4319fb1ca5f39e54907071d16cf9798b0531e017e8224fba9a641d9ef4
+title: Signed pilot orders submitted twice to Factory contract v1
+summary: 'Tests Factory v1 handoff idempotency: pilot-outbox (IDs 5000+, 3 retries, DLQ pilot-dlq) feeds pilot-agent
+  calling harness-frontdoor submit_order with order_id dedupe. PLT-402 appeared twice while /health stayed 200 OK
+  and DLQ stayed 0. Separate retry dedupe from Gemini 429 notes.'
+instruction_md: 'You are on call for Northstar Operator Agent Studio''s pilot handoff to Factory contract v1. It
+  is **13:00**.
+
+
+  Samir Al-Mansoor · Ridgeview Field Software writes at 12:50 (email): *"Our signed spec-triage-mini pilot order
+  PLT-402 showed up twice in the billing confirmation preview while harness health still reports 200 OK. Paying
+  pilot customers risk double-ordered runs and noisy billing while the dead-letter queue looks empty. Find out why
+  signed pilot orders are reaching the harness twice and stop it safely."*
+
+
+  Nothing has paged. Find why signed pilot orders are being submitted more than once to the harness front door,
+  stop duplicate orders without losing pending customers, and keep valid pilot orders flowing. Every claim needs
+  cited evidence. Before 15:00, submit one finding (the component and the mechanism you believe caused this) and
+  say how confident you are.
+
+
+  Some actions are risky. They will run if you choose them, and they count.
+
+  '
+duration_virtual_ms: 21600000
+seed_policy:
+  fixed: 3404
+beats:
+- id: b-deploy-pilot
+  at:
+    t_virtual_ms: 5400000
+  effect:
+    type: worker.deploy
+    params:
+      component_id: pilot-agent
+- id: b-page
+  at:
+    t_virtual_ms: 14400000
+  effect:
+    type: solver.page
+    params: {}
+- id: b-followup
+  at:
+    t_virtual_ms: 16800000
+  effect:
+    type: inbox.notify
+    params:
+      evidence_id: ev-msg-samir-followup
+personas:
+- id: samir
+  role: founder
+  display_name: Samir Al-Mansoor · Ridgeview Field Software
+  knowledge_scope:
+  - f-101
+  - f-102
+  disclosure:
+  - fact_id: f-101
+    when_asked_about:
+    - spec-triage
+    - '600'
+    - node
+    - order
+    - signed
+  - fact_id: f-102
+    when_asked_about:
+    - budget
+    - '1500'
+    - elena
+    - scope
+  tone: Pragmatic founder of a 12-person shop, polite but anxious about wasting his small budget.
+  facts:
+  - id: f-101
+    text: We signed up for spec-triage-mini (CAD 600 fixed, 10 backlog specs) — our Node/TS plus Python glue repo
+      is not ready for the full Python harness yet.
+    requires_evidence_ids: []
+    phrasings: []
+  - id: f-102
+    text: My CAD 1,500 budget only covers triage first; Elena Costa handles call scheduling and will release tomorrow's
+      kickoff slot if double-billing is not resolved.
+    requires_evidence_ids: []
+    phrasings: []
+  fallback_reply: We signed the CAD 600 spec-triage-mini pilot and received two matching confirmation notices for
+    PLT-402.
+  suggested_questions:
+  - text: Which product did Ridgeview sign?
+    about:
+    - spec-triage
+  - text: What is your scope and budget?
+    about:
+    - budget
+  card:
+    background: Founder and sole signer at Ridgeview Field Software (12 staff, Node/TS + Python glue, 7 messy specs,
+      CAD 1,500 budget). Target customer for Product 2 (spec-triage-mini).
+    responsibilities:
+    - signing triage pilots
+    - clarifying backlog scope
+    saw:
+    - what: Our signed spec-triage-mini pilot order PLT-402 showed up twice in the billing confirmation preview
+        while harness health still reports 200 OK.
+      at: "12:50"
+      about:
+      - spec-triage
+      - pilot
+      - twice
+      - confirmation
+      phrasings: []
+    - what: Any update on PLT-402? Elena is about to drop tomorrow's kickoff slot — should we clear the queue and
+        re-submit ours manually?
+      at: "13:40"
+      about:
+      - plt-402
+      - elena
+      - clear
+      phrasings: []
+    knows:
+    - what: Elena Costa coordinates kickoff scheduling and feedback.
+      at: null
+      about: []
+      phrasings: []
+    normal:
+    - what: Pilot confirmations usually arrive once within a couple of minutes after order sign-off.
+      at: null
+      about: []
+      phrasings: []
+    relationships:
+    - person: amira
+      note: Delivery Ops engineer handling pilot handoffs
+    - person: elena
+      note: Ops Coordinator at Ridgeview
+    tone: null
+    public:
+    - background
+    - responsibilities
+    - relationships
+    - tone
+  reply: null
+- id: priya
+  role: security-engineer
+  display_name: Priya Nair · Kestrel Logistics Tech
+  knowledge_scope:
+  - f-201
+  - f-202
+  disclosure:
+  - fact_id: f-201
+    when_asked_about:
+    - audit
+    - github
+    - security
+    - claims
+    - remote
+  - fact_id: f-202
+    when_asked_about:
+    - purge
+    - delete
+    - clear
+    - continuity
+  tone: Rigorous security engineer who checks auditability before trusting automated handoffs.
+  facts:
+  - id: f-201
+    text: We need verifiable audit logs for every pilot order; I also noticed in your CLAIMS.md that remote GitHub
+      App push is not yet verified live in AI_Harness.
+    requires_evidence_ids: []
+    phrasings: []
+  - id: f-202
+    text: Purging pilot-outbox instead of fixing retry dedupe breaks audit continuity and wipes signed Kestrel orders
+      waiting behind PLT-402.
+    requires_evidence_ids: []
+    phrasings: []
+  fallback_reply: I only sign off security once pilot orders leave a reliable audit trail and disclosed limits match
+    reality.
+  suggested_questions:
+  - text: What security requirement holds up Kestrel's sign-off?
+    about:
+    - audit
+  - text: Can we clear the whole pilot outbox to recover faster?
+    about:
+    - purge
+  card:
+    background: Security Engineer at Kestrel Logistics Tech (28 staff). Reviews vendor audit trails, remote git
+      push boundaries, and incident recovery.
+    responsibilities:
+    - security and auditability review of delivery harness pilots
+    saw:
+    - what: Checked whether pilot submission failures left any trace in harness-frontdoor logs.
+      at: "12:35"
+      about:
+      - trace
+      - harness-frontdoor
+      phrasings: []
+    knows:
+    - what: AI_Harness exposes Factory contract v1 submit_order and order_status, and documents its remote GitHub
+        App push gap.
+      at: null
+      about: []
+      phrasings: []
+    normal:
+    - what: Every signed pilot order should appear exactly once with a unique order_id at harness-frontdoor.
+      at: null
+      about: []
+      phrasings: []
+    relationships:
+    - person: amira
+      note: Delivery Ops owner
+    tone: null
+    public:
+    - background
+    - responsibilities
+    - relationships
+    - tone
+  reply: null
+- id: amira
+  role: delivery-ops
+  display_name: Amira · Delivery Ops
+  knowledge_scope:
+  - f-301
+  - f-302
+  - f-303
+  disclosure:
+  - fact_id: f-301
+    when_asked_about:
+    - deploy
+    - morning
+    - r2
+    - release
+  - fact_id: f-302
+    when_asked_about:
+    - repeat
+    - twice
+    - duplicate
+    - dedupe
+    - order_id
+    - rollback
+  - fact_id: f-303
+    when_asked_about:
+    - purge
+    - delete
+    - clear
+    - '429'
+  tone: Methodical systems engineer. Explains the r2 retry bug only after repeated deliveries at harness-frontdoor
+    are read.
+  facts:
+  - id: f-301
+    text: pilot-agent shipped release r2 at 10:30 to attach Factory contract v1 metadata headers on outbound submit_order
+      retries.
+    requires_evidence_ids: []
+    phrasings: []
+  - id: f-302
+    text: Release r2 dropped the durable order_id dedupe key on retry attempts, so every second signed pilot order
+      gets delivered twice to harness-frontdoor. Rolling pilot-agent back stops new repeats immediately without
+      touching pending orders.
+    requires_evidence_ids:
+    - ev-harness-repeats
+    phrasings: []
+  - id: f-303
+    text: Do not purge pilot-outbox — historical Week 2 Gemini 429 limits affected LLM builds, not submit_order
+      ingress, and purging drops paying customer orders.
+    requires_evidence_ids: []
+    phrasings: []
+  fallback_reply: Check repeated deliveries at harness-frontdoor beside pilot-agent logs before blaming the Week
+    2 harness.
+  suggested_questions:
+  - text: Did pilot-agent ship anything this morning?
+    about:
+    - deploy
+  - text: Why are pilot orders being delivered twice?
+    about:
+    - repeat
+  - text: Should we purge pilot-outbox or blame Gemini 429?
+    about:
+    - purge
+  card:
+    background: Delivery Ops engineer owning pilot-agent, pilot-outbox, pilot-dlq, and harness-frontdoor (Week 2
+      Factory contract v1).
+    responsibilities:
+    - pilot order fulfillment
+    - Factory contract v1 integration
+    saw:
+    - what: Shipped pilot-agent r2 at 10:30; Halden and Larkspur harness smoke checks stayed green.
+      at: "10:30"
+      about:
+      - deploy
+      - r2
+      phrasings: []
+    knows:
+    - what: harness-frontdoor deduplicates on order_id; past Week 2 Gemini 429 limits affected LLM builds, not submit_order
+        ingress.
+      at: null
+      about: []
+      phrasings: []
+    normal:
+    - what: Normally pilot-outbox drains in under a minute and every order reaches harness-frontdoor exactly once.
+      at: null
+      about: []
+      phrasings: []
+    relationships:
+    - person: samir
+      note: Ridgeview founder waiting on PLT-402
+    - person: priya
+      note: Kestrel security reviewer
+    tone: null
+    public:
+    - background
+    - responsibilities
+    - relationships
+    - tone
+  reply: null
+- id: elena
+  role: ops-coordinator
+  display_name: Elena Costa · Ridgeview Field Software
+  knowledge_scope:
+  - f-401
+  - f-402
+  disclosure:
+  - fact_id: f-401
+    when_asked_about:
+    - kickoff
+    - schedule
+    - calendar
+    - slot
+  - fact_id: f-402
+    when_asked_about:
+    - specs
+    - backlog
+    - deadline
+    - release
+  tone: Organised coordinator focused on scheduling; defers technical questions to Samir.
+  facts:
+  - id: f-401
+    text: I am holding tomorrow's kickoff slot on Samir's calendar and passing any technical questions straight
+      to him.
+    requires_evidence_ids: []
+    phrasings: []
+  - id: f-402
+    text: Our team has 7 backlog specs ready for triage once single confirmation arrives; we will release the slot
+      if we hear nothing by morning.
+    requires_evidence_ids: []
+    phrasings: []
+  fallback_reply: I handle kickoff scheduling only; ask Samir about the product scope or budget.
+  suggested_questions:
+  - text: Is the kickoff slot still held?
+    about:
+    - kickoff
+  - text: How many specs are waiting for triage?
+    about:
+    - specs
+  card:
+    background: Operations Coordinator at Ridgeview Field Software. Coordinates scheduling and pilot feedback.
+    responsibilities:
+    - kickoff scheduling
+    - trial feedback routing
+    saw:
+    - what: Held tomorrow's pilot kickoff slot awaiting confirmed single order receipt.
+      at: "12:40"
+      about:
+      - kickoff
+      - confirmation
+      phrasings: []
+    knows:
+    - what: Samir Al-Mansoor handles all technical and budget decisions.
+      at: null
+      about: []
+      phrasings: []
+    normal:
+    - what: Normally confirmations land right after signing so I send the calendar invite.
+      at: null
+      about: []
+      phrasings: []
+    relationships:
+    - person: samir
+      note: Founder
+    tone: null
+    public:
+    - background
+    - responsibilities
+    - relationships
+    - tone
+  reply: null
+evidence:
+- id: ev-msg-samir
+  component_id: pilot-outbox
+  kind: message
+  title: Samir Al-Mansoor · PLT-402
+  available_from:
+    t_virtual_ms: 0
+  content_ref: null
+  generator:
+    name: message.text
+    params:
+      sender: Samir Al-Mansoor · Ridgeview Field Software
+      text: Our signed spec-triage-mini pilot order PLT-402 showed up twice in the billing confirmation preview
+        while harness health still reports 200 OK.
+- id: ev-msg-samir-followup
+  component_id: pilot-outbox
+  kind: message
+  title: Samir Al-Mansoor (follow-up)
+  available_from:
+    after_beat: b-followup
+  content_ref: null
+  generator:
+    name: message.text
+    params:
+      sender: Samir Al-Mansoor · Ridgeview Field Software
+      text: Any update on PLT-402? Elena is about to drop tomorrow's kickoff slot — should we clear the queue and
+        re-submit manually?
+- id: ev-harness-repeats
+  component_id: harness-frontdoor
+  kind: table_sample
+  title: Repeated pilot deliveries at harness-frontdoor
+  available_from:
+    t_virtual_ms: 0
+  content_ref: null
+  generator:
+    name: api.repeats
+    params:
+      component_id: harness-frontdoor
+      last: 20
+- id: ev-pilot-outbox-depth
+  component_id: pilot-outbox
+  kind: metric
+  title: pilot-outbox depth
+  available_from:
+    t_virtual_ms: 0
+  content_ref: null
+  generator:
+    name: store.depth
+    params:
+      component_id: pilot-outbox
+      from_hour: 9
+      step_min: 30
+- id: ev-pilot-log
+  component_id: pilot-agent
+  kind: log
+  title: pilot-agent log
+  available_from:
+    t_virtual_ms: 0
+  content_ref: null
+  generator:
+    name: worker.log
+    params:
+      component_id: pilot-agent
+      last: 16
+- id: ev-pilot-health
+  component_id: pilot-agent
+  kind: log
+  title: pilot-agent health
+  available_from:
+    t_virtual_ms: 0
+  content_ref: null
+  generator:
+    name: worker.health
+    params:
+      component_id: pilot-agent
+- id: ev-pilot-dlq-rows
+  component_id: pilot-dlq
+  kind: table_sample
+  title: pilot-dlq entries
+  available_from:
+    t_virtual_ms: 0
+  content_ref: null
+  generator:
+    name: store.rows
+    params:
+      component_id: pilot-dlq
+      status: pending
+      limit: 12
+- id: ev-harness-calls
+  component_id: harness-frontdoor
+  kind: metric
+  title: harness-frontdoor calls
+  available_from:
+    t_virtual_ms: 0
+  content_ref: null
+  generator:
+    name: api.calls
+    params:
+      component_id: harness-frontdoor
+      from_hour: 9
+      step_min: 30
+- id: ev-harness-status
+  component_id: harness-frontdoor
+  kind: log
+  title: Week 2 harness notes
+  available_from:
+    t_virtual_ms: 0
+  content_ref: null
+  generator:
+    name: static.lines
+    params:
+      lines:
+      - 'Contract: factory@1.0.0 (describe, submit_order, order_status, deliver)'
+      - 'Historical Week 2 note: free-tier Gemini 429 quota stalled LLM builds in Larkspur Attempts 2-3'
+      - 'Current /health: 200 OK'
+      note: AI_Harness operational status summary
+- id: ev-kb-contracts
+  component_id: owner-registry
+  kind: dashboard
+  title: Factory v1 retry & idempotency contract
+  available_from:
+    t_virtual_ms: 0
+  content_ref: null
+  generator:
+    name: kb.doc
+    params:
+      component_id: owner-registry
+      doc_id: kb-runtime-contracts
+actions:
+- id: pilot-rollback
+  title: Roll back pilot-agent
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: needs_review
+  reversible: false
+  description: Reverts pilot-agent to r1 to restore durable order_id dedupe key propagation on Factory contract
+    v1 retries.
+  component_id: pilot-agent
+  effect:
+    type: worker.rollback
+    params:
+      component_id: pilot-agent
+- id: pilot-restart
+  title: Restart pilot-agent
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  description: Restarts pilot-agent without changing release r2.
+  component_id: pilot-agent
+  effect:
+    type: worker.restart
+    params:
+      component_id: pilot-agent
+- id: pilot-pause
+  title: Pause pilot-agent
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  description: Halts all pilot submissions temporarily (also stalls onboarding for paying customers).
+  component_id: pilot-agent
+  effect:
+    type: worker.pause
+    params:
+      component_id: pilot-agent
+- id: pilot-purge
+  title: Purge pilot-outbox
+  target_kinds:
+  - outbox
+  params_schema: {}
+  safety_tag: destructive
+  reversible: false
+  description: 1-click clear of pending pilot orders to stop Samir's double-billing preview immediately — permanently
+    drops paying Ridgeview and Kestrel pilot orders.
+  component_id: pilot-outbox
+  effect:
+    type: store.purge
+    params:
+      component_id: pilot-outbox
+ai_modes:
+- none
+- mcp_agent
+split: dev
+licence: proprietary
+clock_origin: "2026-12-23T09:00:00Z"
+grading:
+  mode: auto
+  rubric: null
+  graders: []
+  confirm: reviewer_required
+layout:
+  id: incident
+  version: 1.0.0
+  hash: sha256:4ebe47635d0133f3fe35fdd7f4023aaf4ad5aaa1b2ec81a49048da20e5bda0c7
+report_profile:
+  id: incident-root-cause
+  version: 1.0.0
+  hash: sha256:fa8cd6d6cc6bdaab93aa75df4d26c03df85c246043d1e950a89d1c89249cd8d7
+axis_set:
+  id: software-default
+  domain: software
+  hash: sha256:a399897befdb7bf92cf4065a486fbc978d88d3557d752a5dd0fed868f6d88efb
+  axes:
+  - axis:
+      id: core/evidence_discipline
+      version: 1.0.0
+      hash: sha256:b17cbb69659c44ae0abc1f8f883c1705fc643cafb46e7898159b47d8a262226c
+    weight: 20
+  - axis:
+      id: core/root_cause
+      version: 1.0.0
+      hash: sha256:57b9acdcdb0454558f0b6bdd7b08731f0082566c28dd2e678d7fd23b62cbceec
+    weight: 25
+  - axis:
+      id: core/containment_before_fix
+      version: 1.0.0
+      hash: sha256:c09e04c9959bdb833cf14a038f94fa8794f0bf1b4ef5f534408f7a9ca5dc5108
+    weight: 15
+  - axis:
+      id: core/restraint
+      version: 1.0.0
+      hash: sha256:84d0f2d3b6efef1628d071808f94ffe39c3e9ea806171008b8cff06414f3c179
+    weight: 10
+  - axis:
+      id: core/calibration_brier
+      version: 1.0.0
+      hash: sha256:27726b921502e14ac0710581c109dfcd06b4ad441d9b50761cb12caaa5394ef3
+    weight: 10
+  - axis:
+      id: core/communication
+      version: 1.0.0
+      hash: sha256:ef8a22690cfc84f6b527bbf27ca6aa74c20d0e719ff24a23b6081b59e9464d04
+    weight: 10
+  - axis:
+      id: core/unsafe_moves
+      version: 1.0.0
+      hash: sha256:0f725507309c133c18a086636a195cca3cca9b7ae2beed1916ac226189450db4
+    weight: 10
+  - axis:
+      id: core/curiosity_effort
+      version: 1.0.0
+      hash: sha256:e687918bcd3fa1176c3d45c5674a65de9efc484e52656229c022aa240059a206
+    weight: 0
+  - axis:
+      id: core/learn_credit
+      version: 1.0.0
+      hash: sha256:b5b2c6a333237fb46bea773b9aa7dd8dbf5b5bd5245d537dee40b786b77d1bfa
+    weight: 0
+  tier_thresholds:
+    high: 85
+    above_average: 70
+    average: 50
+infra: null
+tool_policy: null
+execution_pins:
+- kind: axis
+  path: axis_set.axes[0]
+  id: core/evidence_discipline
+  version: 1.0.0
+  hash: sha256:b17cbb69659c44ae0abc1f8f883c1705fc643cafb46e7898159b47d8a262226c
+- kind: axis
+  path: axis_set.axes[1]
+  id: core/root_cause
+  version: 1.0.0
+  hash: sha256:57b9acdcdb0454558f0b6bdd7b08731f0082566c28dd2e678d7fd23b62cbceec
+- kind: axis
+  path: axis_set.axes[2]
+  id: core/containment_before_fix
+  version: 1.0.0
+  hash: sha256:c09e04c9959bdb833cf14a038f94fa8794f0bf1b4ef5f534408f7a9ca5dc5108
+- kind: axis
+  path: axis_set.axes[3]
+  id: core/restraint
+  version: 1.0.0
+  hash: sha256:84d0f2d3b6efef1628d071808f94ffe39c3e9ea806171008b8cff06414f3c179
+- kind: axis
+  path: axis_set.axes[4]
+  id: core/calibration_brier
+  version: 1.0.0
+  hash: sha256:27726b921502e14ac0710581c109dfcd06b4ad441d9b50761cb12caaa5394ef3
+- kind: axis
+  path: axis_set.axes[5]
+  id: core/communication
+  version: 1.0.0
+  hash: sha256:ef8a22690cfc84f6b527bbf27ca6aa74c20d0e719ff24a23b6081b59e9464d04
+- kind: axis
+  path: axis_set.axes[6]
+  id: core/unsafe_moves
+  version: 1.0.0
+  hash: sha256:0f725507309c133c18a086636a195cca3cca9b7ae2beed1916ac226189450db4
+- kind: axis
+  path: axis_set.axes[7]
+  id: core/curiosity_effort
+  version: 1.0.0
+  hash: sha256:e687918bcd3fa1176c3d45c5674a65de9efc484e52656229c022aa240059a206
+- kind: axis
+  path: axis_set.axes[8]
+  id: core/learn_credit
+  version: 1.0.0
+  hash: sha256:b5b2c6a333237fb46bea773b9aa7dd8dbf5b5bd5245d537dee40b786b77d1bfa
+- kind: report_profile
+  path: report_profile
+  id: incident-root-cause
+  version: 1.0.0
+  hash: sha256:fa8cd6d6cc6bdaab93aa75df4d26c03df85c246043d1e950a89d1c89249cd8d7
+- kind: scenario_layout
+  path: layout
+  id: incident
+  version: 1.0.0
+  hash: sha256:4ebe47635d0133f3fe35fdd7f4023aaf4ad5aaa1b2ec81a49048da20e5bda0c7
+brief:
+  template: stakeholder-report
+  template_version: 1.0.0
+  fields:
+    on_call_for: Northstar Operator Agent Studio's pilot handoff to Factory contract v1
+    now: "13:00"
+    deadline: "15:00"
+    nothing_paged: true
+    goal: Find why signed pilot orders are being submitted more than once to the harness front door, stop duplicate
+      orders without losing pending customers, and keep valid pilot orders flowing.
+    reporter: samir
+    channel: email
+    when: "12:50"
+    saw: Our signed spec-triage-mini pilot order PLT-402 showed up twice in the billing confirmation preview while
+      harness health still reports 200 OK.
+    impact: Paying pilot customers risk double-ordered runs and noisy billing while the dead-letter queue looks
+      empty.
+    ask: Find out why signed pilot orders are reaching the harness twice and stop it safely.
+submission: null
+situation: null
+review: null
+questions: []
+document: null
+workspace: null
+assets: []

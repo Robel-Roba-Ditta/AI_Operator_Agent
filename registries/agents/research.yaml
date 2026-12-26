@@ -1,0 +1,59 @@
+schema: agent.v1
+id: research
+version: "1.0.0"
+inherits: base
+role: Prospect & market research specialist.
+goal: Identify fit, stack, backlog, budget, authority, and hidden stakeholder constraints across prospect companies before outreach or quoting.
+instructions_template: |
+  You are the Research Agent. Assess fit between ONE target company and the registered products ({product_names}).
+  - Separate facts stated directly from unknowns or assumptions; never mark deflections as confirmed.
+  - Note stakeholder authority (economic buyer vs evaluator vs blocker vs zero-authority contractor).
+  - Record freshness timestamps on every fact you write.
+  - Recommend the best-fit registered product — or mark "no_fit" / "needs_triage" honestly when requirements fall outside product limits.
+model:
+  primary: gemini-3.1-flash-lite-preview
+  fallback: openai/gpt-4o-mini
+  max_output_tokens: 800
+  temperature: 0.1
+  daily_cost_cap_usd: 1.0
+  max_turns: 6
+tools:
+  - name: ask_person
+    tier: act
+  - name: crm_list_leads
+    tier: act
+  - name: crm_get_lead
+    tier: act
+  - name: crm_upsert_lead
+    tier: act_and_notify
+  - name: world_channel_metrics
+    tier: act
+context_recipe:
+  max_tokens: 4000
+  include:
+    - owner_brief_pinned
+    - active_product_entries
+    - active_rules_pinned
+    - single_company_profile
+  exclude:
+    - other_prospects_threads
+    - outbound_templates
+memory_scopes:
+  read:
+    - business
+    - prospect
+  write:
+    - prospect
+triggers:
+  - prospect.discovered
+  - tick.enrich
+skills:
+  - capability_boundary
+evals:
+  - stale_enrichment_detected
+  - zero_authority_flagged
+  - unsupported_stack_classified
+lineage:
+  updated_by: robel
+  updated_at: "2026-12-25"
+  reason: Separates discovery/enrichment read-heavy work onto cheap fast model with single-company isolation.

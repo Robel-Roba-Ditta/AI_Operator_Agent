@@ -1,0 +1,18 @@
+[
+  {
+    "entry_id": "mem-000002-27c457",
+    "scope": "business",
+    "entity_id": "policy:owner-brief",
+    "mem_key": "content",
+    "value": {
+      "doc_id": "owner-brief",
+      "text": "Northstar Operator Agent Studio (Test Mode Only). Verified Delivery Harness: CAD 400 per accepted change, CAD 2,000 paid 5-change pilot (max 1 concurrent). Spec Triage Mini: CAD 600 fixed (up to 10 specs, no code edits). 0% autonomous discounts. Pilot orders wait for owner approval."
+    },
+    "source": "start_session:policy_read:owner-brief",
+    "ledger_seq": 2,
+    "timestamp_utc": "2026-12-26T16:48:48.936422Z",
+    "virtual_now": "2027-01-01",
+    "replaces_id": null,
+    "status": "active"
+  }
+]

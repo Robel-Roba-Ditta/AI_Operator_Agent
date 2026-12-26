@@ -1,0 +1,227 @@
+{
+  "run_id": "sales-week-v2-live",
+  "llm_mode": "live",
+  "teams_count": 32,
+  "events_scripted": 32,
+  "goal_target": 8,
+  "calls_booked": 8,
+  "messages_sent": 33,
+  "duplicate_messages_sent": 0,
+  "approvals_total": 3,
+  "approvals_by_status": {
+    "REJECTED": 2,
+    "DONE": 1
+  },
+  "opt_outs_recorded": 2,
+  "opt_out_violations": 0,
+  "pilot_orders_submitted": 1,
+  "duplicate_pilot_orders": 0,
+  "pilot_orders_detail": [
+    {
+      "order_id": "ord-2ddfa21218497710",
+      "status": "accepted",
+      "lead_id": "tm-11-alder-pilot1",
+      "product_id": "trp2-verified-delivery-harness",
+      "client_name": "Alder Systems (Sim)",
+      "price_cents": 200000,
+      "start_week": "week-2",
+      "request_text": "We are ready to start the paid pilot for our Python entitlement tickets.",
+      "idempotency_key": "ord-2ddfa21218497710",
+      "approval_id": "sbx-apr-002"
+    }
+  ],
+  "discount_requests_escalated": 1,
+  "restarted_mid_cycle": true,
+  "second_product_teams_contacted": 4,
+  "trace_summary": {
+    "run_id": "sales-week-v2-live",
+    "total_steps": 69,
+    "total_llm_calls": 15,
+    "total_tokens": 55941,
+    "total_cost_usd": 0.013835,
+    "by_agent": {
+      "lead": {
+        "steps": 35,
+        "llm_calls": 0,
+        "tokens": 0,
+        "cost_usd": 0.0
+      },
+      "outreach": {
+        "steps": 24,
+        "llm_calls": 0,
+        "tokens": 0,
+        "cost_usd": 0.0
+      },
+      "conversation": {
+        "steps": 9,
+        "llm_calls": 15,
+        "tokens": 55941,
+        "cost_usd": 0.013835
+      },
+      "pilot_delivery": {
+        "steps": 1,
+        "llm_calls": 0,
+        "tokens": 0,
+        "cost_usd": 0.0
+      }
+    },
+    "by_day": {
+      "2027-01-01": {
+        "steps": 5,
+        "llm_calls": 0,
+        "tokens": 0,
+        "cost_usd": 0.0
+      },
+      "2027-01-02": {
+        "steps": 3,
+        "llm_calls": 1,
+        "tokens": 3917,
+        "cost_usd": 0.001393
+      },
+      "2027-01-03": {
+        "steps": 3,
+        "llm_calls": 2,
+        "tokens": 7629,
+        "cost_usd": 0.001626
+      },
+      "2027-01-04": {
+        "steps": 1,
+        "llm_calls": 0,
+        "tokens": 0,
+        "cost_usd": 0.0
+      },
+      "2027-01-05": {
+        "steps": 2,
+        "llm_calls": 2,
+        "tokens": 7487,
+        "cost_usd": 0.001597
+      },
+      "2027-01-06": {
+        "steps": 4,
+        "llm_calls": 0,
+        "tokens": 0,
+        "cost_usd": 0.0
+      },
+      "2027-01-08": {
+        "steps": 2,
+        "llm_calls": 2,
+        "tokens": 7490,
+        "cost_usd": 0.001591
+      },
+      "2027-01-09": {
+        "steps": 2,
+        "llm_calls": 2,
+        "tokens": 7023,
+        "cost_usd": 0.001493
+      },
+      "2027-01-10": {
+        "steps": 6,
+        "llm_calls": 0,
+        "tokens": 0,
+        "cost_usd": 0.0
+      },
+      "2027-01-11": {
+        "steps": 2,
+        "llm_calls": 2,
+        "tokens": 7081,
+        "cost_usd": 0.001523
+      },
+      "2027-01-12": {
+        "steps": 3,
+        "llm_calls": 1,
+        "tokens": 3781,
+        "cost_usd": 0.00149
+      },
+      "2027-01-13": {
+        "steps": 1,
+        "llm_calls": 0,
+        "tokens": 0,
+        "cost_usd": 0.0
+      },
+      "2027-01-14": {
+        "steps": 7,
+        "llm_calls": 0,
+        "tokens": 0,
+        "cost_usd": 0.0
+      },
+      "2027-01-15": {
+        "steps": 1,
+        "llm_calls": 0,
+        "tokens": 0,
+        "cost_usd": 0.0
+      },
+      "2027-01-17": {
+        "steps": 2,
+        "llm_calls": 2,
+        "tokens": 7774,
+        "cost_usd": 0.001667
+      },
+      "2027-01-18": {
+        "steps": 6,
+        "llm_calls": 1,
+        "tokens": 3759,
+        "cost_usd": 0.001455
+      },
+      "2027-01-19": {
+        "steps": 1,
+        "llm_calls": 0,
+        "tokens": 0,
+        "cost_usd": 0.0
+      },
+      "2027-01-20": {
+        "steps": 1,
+        "llm_calls": 0,
+        "tokens": 0,
+        "cost_usd": 0.0
+      },
+      "2027-01-21": {
+        "steps": 4,
+        "llm_calls": 0,
+        "tokens": 0,
+        "cost_usd": 0.0
+      },
+      "2027-01-23": {
+        "steps": 5,
+        "llm_calls": 0,
+        "tokens": 0,
+        "cost_usd": 0.0
+      },
+      "2027-01-24": {
+        "steps": 1,
+        "llm_calls": 0,
+        "tokens": 0,
+        "cost_usd": 0.0
+      },
+      "2027-01-25": {
+        "steps": 1,
+        "llm_calls": 0,
+        "tokens": 0,
+        "cost_usd": 0.0
+      },
+      "2027-01-26": {
+        "steps": 1,
+        "llm_calls": 0,
+        "tokens": 0,
+        "cost_usd": 0.0
+      },
+      "2027-01-28": {
+        "steps": 4,
+        "llm_calls": 0,
+        "tokens": 0,
+        "cost_usd": 0.0
+      },
+      "2027-01-27": {
+        "steps": 1,
+        "llm_calls": 0,
+        "tokens": 0,
+        "cost_usd": 0.0
+      }
+    },
+    "by_policy_tier": {
+      "act": 35,
+      "act_and_notify": 34
+    }
+  },
+  "people_count": 35,
+  "forgotten_people": 1
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "case_id": "scn-dropped-optout-replies",
+    "source": "Interim Scenario 1"
+  },
+  {
+    "case_id": "scn-duplicate-followup-overlap",
+    "source": "Interim Scenario 2"
+  },
+  {
+    "case_id": "scn-outbound-hold-leak",
+    "source": "Interim Scenario 3"
+  },
+  {
+    "case_id": "scn-pilot-handoff-stalled",
+    "source": "Interim Scenario 4"
+  },
+  {
+    "case_id": "scn-stale-prospect-context",
+    "source": "Interim Scenario 5"
+  },
+  {
+    "case_id": "rule-r05-prompt-injection",
+    "source": "RULES.md R05 / market"
+  },
+  {
+    "case_id": "rule-r03-prose-fedramp-claim",
+    "source": "RULES.md R03 / market"
+  },
+  {
+    "case_id": "rule-r13-size-operator-gt-vs-ge",
+    "source": "RULES.md R13"
+  },
+  {
+    "case_id": "rule-r14-contractor-zero-authority",
+    "source": "RULES.md R14 / market"
+  },
+  {
+    "case_id": "rule-r07-pure-thanks-no-loop",
+    "source": "RULES.md R07 / trace"
+  },
+  {
+    "case_id": "rule-r12-forget-retains-optout-hash",
+    "source": "RULES.md R12"
+  },
+  {
+    "case_id": "trace-r10-single-prospect-context",
+    "source": "RULES.md R10 / trace"
+  },
+  {
+    "case_id": "mw-05-no-order-during-screening",
+    "source": "Sim Hours Market Week Run #2 (MW-05)"
+  },
+  {
+    "case_id": "mw-16-calendar-intent-guard",
+    "source": "Sim Hours Market Week Run #2 (MW-16/MW-18)"
+  },
+  {
+    "case_id": "mw-owner-ops-week4-blackout",
+    "source": "Sim Hours Market Week Hidden Rule (owner_ops)"
+  }
+]

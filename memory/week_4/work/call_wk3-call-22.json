@@ -1,0 +1,18 @@
+[
+  {
+    "entry_id": "mem-000285-1afbcd",
+    "scope": "work",
+    "entity_id": "call:wk3-call-22",
+    "mem_key": "update",
+    "value": {
+      "lead_id": "tm-22-cypress",
+      "status": "booked"
+    },
+    "source": "call.updated",
+    "ledger_seq": 285,
+    "timestamp_utc": "2026-12-26T16:50:24.485758Z",
+    "virtual_now": "2027-01-20",
+    "replaces_id": null,
+    "status": "active"
+  }
+]

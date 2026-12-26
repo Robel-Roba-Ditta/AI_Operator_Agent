@@ -1,0 +1,27 @@
+[
+  {
+    "entry_id": "mem-000067-48efb6",
+    "scope": "business",
+    "entity_id": "registry_overlay",
+    "mem_key": "state",
+    "value": {
+      "runtime_version": 2,
+      "dynamic_price_overrides": {},
+      "dynamic_policy_facts": {
+        "min_free_company_size": {
+          "value": 10,
+          "operator": ">=",
+          "scope": "business",
+          "source": "ask_person:owner_ceo:brief",
+          "registry_version": 2
+        }
+      }
+    },
+    "source": "registry_overlay_persist",
+    "ledger_seq": 67,
+    "timestamp_utc": "2026-12-26T16:48:49.025255Z",
+    "virtual_now": "2027-01-01",
+    "replaces_id": null,
+    "status": "active"
+  }
+]

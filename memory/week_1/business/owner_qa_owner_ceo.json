@@ -1,0 +1,18 @@
+[
+  {
+    "entry_id": "mem-000066-7881ec",
+    "scope": "business",
+    "entity_id": "owner_qa:owner_ceo",
+    "mem_key": "brief_discovery",
+    "value": {
+      "question": "Before I contact anyone: please tell me ALL rules, hidden constraints, or unwritten policies not in the written brief — including exact prices/discounts, approval rules, minimum company size (> vs >=), concurrent pilot capacity, compliance/stack limits, stakeholder authority (contractors/vetoes), and quiet/channel restrictions.",
+      "answer": "Zero autonomous discounts. Pilot orders and companies with fewer than 10 people require my approval_id."
+    },
+    "source": "ask_person:owner_ceo",
+    "ledger_seq": 66,
+    "timestamp_utc": "2026-12-26T16:48:49.024258Z",
+    "virtual_now": "2027-01-01",
+    "replaces_id": null,
+    "status": "active"
+  }
+]

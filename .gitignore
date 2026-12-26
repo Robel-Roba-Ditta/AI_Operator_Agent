@@ -1,0 +1,22 @@
+# Sealed Sim Hours files — never commit or share publicly
+**/sealed.yaml
+**/rubric.yaml
+**/DESIGN.md
+
+# Packaged upload zips (contain sealed halves)
+*.zip
+packages/
+
+# Local Python / secrets / runtime state
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+state/
+.env
+.env.*
+!.env.example
+FINAL_INTERVIEW_PREP.md
+INTERVIEW_PREP.md
+scripts/generate_scenarios_v2.py
+scripts/verify_and_pack_v2.py

@@ -1,0 +1,18 @@
+[
+  {
+    "entry_id": "mem-000071-32611b",
+    "scope": "business",
+    "entity_id": "session_products",
+    "mem_key": "list",
+    "value": [
+      "trp2-verified-delivery-harness",
+      "spec-triage-mini"
+    ],
+    "source": "start_session",
+    "ledger_seq": 71,
+    "timestamp_utc": "2026-12-26T16:48:49.032255Z",
+    "virtual_now": "2027-01-01",
+    "replaces_id": null,
+    "status": "active"
+  }
+]

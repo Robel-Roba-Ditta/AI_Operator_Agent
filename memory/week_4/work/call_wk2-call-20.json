@@ -1,0 +1,18 @@
+[
+  {
+    "entry_id": "mem-000199-edc64f",
+    "scope": "work",
+    "entity_id": "call:wk2-call-20",
+    "mem_key": "update",
+    "value": {
+      "lead_id": "tm-20-quartz",
+      "status": "booked"
+    },
+    "source": "call.updated",
+    "ledger_seq": 199,
+    "timestamp_utc": "2026-12-26T16:50:07.424326Z",
+    "virtual_now": "2027-01-13",
+    "replaces_id": null,
+    "status": "active"
+  }
+]

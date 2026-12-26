@@ -1,0 +1,18 @@
+[
+  {
+    "entry_id": "mem-000158-5c084f",
+    "scope": "prospect",
+    "entity_id": "tm09_ops",
+    "mem_key": "opt_out",
+    "value": {
+      "redacted": true,
+      "reason": "forget_request_R12"
+    },
+    "source": "opt_out:tm09_ops",
+    "ledger_seq": 158,
+    "timestamp_utc": "2026-12-26T16:50:01.652804Z",
+    "virtual_now": "2027-01-09",
+    "replaces_id": null,
+    "status": "forgotten"
+  }
+]

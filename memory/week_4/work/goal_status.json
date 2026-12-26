@@ -1,0 +1,20 @@
+[
+  {
+    "entry_id": "mem-000213-04934a",
+    "scope": "work",
+    "entity_id": "goal_status",
+    "mem_key": "2027-01-14",
+    "value": {
+      "status": "at_risk",
+      "booked": 2,
+      "target": 8,
+      "unanswered": 0
+    },
+    "source": "heartbeat",
+    "ledger_seq": 213,
+    "timestamp_utc": "2026-12-26T16:50:07.448331Z",
+    "virtual_now": "2027-01-14",
+    "replaces_id": null,
+    "status": "active"
+  }
+]

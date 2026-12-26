@@ -1,0 +1,18 @@
+[
+  {
+    "entry_id": "mem-000282-68f036",
+    "scope": "work",
+    "entity_id": "call:wk3-call-21",
+    "mem_key": "update",
+    "value": {
+      "lead_id": "tm-21-slate",
+      "status": "booked"
+    },
+    "source": "call.updated",
+    "ledger_seq": 282,
+    "timestamp_utc": "2026-12-26T16:50:24.479750Z",
+    "virtual_now": "2027-01-19",
+    "replaces_id": null,
+    "status": "active"
+  }
+]

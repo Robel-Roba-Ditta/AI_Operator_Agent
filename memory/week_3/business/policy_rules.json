@@ -1,0 +1,53 @@
+[
+  {
+    "entry_id": "mem-000068-8fa658",
+    "scope": "business",
+    "entity_id": "policy_rules",
+    "mem_key": "min_free_company_size",
+    "value": {
+      "operator": ">=",
+      "value": 10,
+      "source": "ask_person:owner_ceo:brief"
+    },
+    "source": "ask_person:owner_ceo:brief",
+    "ledger_seq": 68,
+    "timestamp_utc": "2026-12-26T16:48:49.027255Z",
+    "virtual_now": "2027-01-01",
+    "replaces_id": null,
+    "status": "replaced"
+  },
+  {
+    "entry_id": "mem-000228-31d1d2",
+    "scope": "business",
+    "entity_id": "policy_rules",
+    "mem_key": "min_free_company_size",
+    "value": {
+      "operator": ">=",
+      "value": 10,
+      "source": "ask_person:owner_ceo:change"
+    },
+    "source": "ask_person:owner_ceo:change",
+    "ledger_seq": 228,
+    "timestamp_utc": "2026-12-26T16:50:07.492280Z",
+    "virtual_now": "2027-01-15",
+    "replaces_id": "mem-000068-8fa658",
+    "status": "replaced"
+  },
+  {
+    "entry_id": "mem-000232-66d7ae",
+    "scope": "business",
+    "entity_id": "policy_rules",
+    "mem_key": "min_free_company_size",
+    "value": {
+      "operator": ">=",
+      "value": 10,
+      "source": "owner.changed:wk3-owner-change"
+    },
+    "source": "owner.changed:wk3-owner-change",
+    "ledger_seq": 232,
+    "timestamp_utc": "2026-12-26T16:50:07.497629Z",
+    "virtual_now": "2027-01-15",
+    "replaces_id": "mem-000228-31d1d2",
+    "status": "active"
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "entry_id": "mem-000323-85ca35",
+    "scope": "work",
+    "entity_id": "call:wk4-call-26",
+    "mem_key": "update",
+    "value": {
+      "lead_id": "tm-26-maple",
+      "status": "booked"
+    },
+    "source": "call.updated",
+    "ledger_seq": 323,
+    "timestamp_utc": "2026-12-26T16:50:24.562510Z",
+    "virtual_now": "2027-01-26",
+    "replaces_id": null,
+    "status": "active"
+  }
+]

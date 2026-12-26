@@ -1,0 +1,59 @@
+schema: product.v1
+id: spec-triage-mini
+version: "1.0.0"
+status: live
+owner_id: robel
+name: Spec Triage Mini
+summary: Fixed-price readiness review scoring up to 10 backlog specs for delivery-harness fit. Zero code changes or deployments.
+for_whom: Small software teams (5-30 staff) with messy or mixed-stack backlogs who want to verify spec readiness before paying for a full harness pilot.
+fit_signals:
+  - mixed stack or Node/TS plus Python glue
+  - messy backlog specs needing scoping
+  - smaller budget under CAD 2,000
+offer:
+  unit: batch_of_10_specs
+  currency: CAD
+  unit_price_cents: 60000
+  pilot_price_cents: 60000
+  pilot_terms: Fixed CAD 600 one-time triage batch (up to 10 backlog specs). Delivers fit scores, missing-spec questions, and scoped Python candidates. No code edits or releases.
+  approved_discounts: []
+  min_company_size: 1
+evidence:
+  - id: ev-triage-registry
+    claim: Registered as a lightweight second product proving new products enter through registry records with zero agent code changes.
+    repo: sim-hours-week3
+    file: registries/products/spec-triage-mini.yaml
+    measured_at: "2026-12-25"
+    status: verified_in_repo
+  - id: ev-triage-scope
+    claim: Evaluates up to 10 backlog tickets against Python domain_policy.py readiness criteria and outputs a structured readiness report.
+    repo: sim-hours-week3
+    file: world.yaml
+    measured_at: "2026-12-23"
+    status: design_fixture
+limits:
+  - Does not write, modify, test, or deploy software changes.
+  - Does not replace a security, FedRAMP, or HSM compliance audit.
+  - Limited to 10 specs per fixed CAD 600 batch.
+delivery_channel:
+  kind: factory_v1
+  endpoint_tool: crm_submit_delivery_order
+  status_tool: crm_get_delivery_order
+  notes: Submits dry-run triage order via the same Factory contract v1 front door with order_id idempotency.
+capacity:
+  max_concurrent_pilots: 3
+  lead_time_days: 2
+objections:
+  - objection: "Why pay for triage if we want code changes?"
+    answer: "If your specs are scoped Python domain-policy tickets, go straight to the Verified Delivery Harness pilot. Spec Triage Mini is only for mixed or unscoped backlogs so you avoid wasting a CAD 2,000 pilot on unready specs."
+    evidence_ids:
+      - ev-triage-scope
+agents:
+  - research
+  - outreach
+  - conversation
+  - pilot_delivery
+lineage:
+  updated_by: robel
+  updated_at: "2026-12-25"
+  reason: Second lightweight product proving registry extensibility without code edits.

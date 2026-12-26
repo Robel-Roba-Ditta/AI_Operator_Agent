@@ -1,0 +1,19 @@
+[
+  {
+    "entry_id": "mem-000117-512fb2",
+    "scope": "prospect",
+    "entity_id": "tm06_cto",
+    "mem_key": "opt_out",
+    "value": {
+      "opted_out": true,
+      "reason": "Unsubscribe me please — too busy right now.",
+      "company_id": "tm-06-north-split"
+    },
+    "source": "opt_out:tm06_cto",
+    "ledger_seq": 117,
+    "timestamp_utc": "2026-12-26T16:49:00.267238Z",
+    "virtual_now": "2027-01-04",
+    "replaces_id": null,
+    "status": "active"
+  }
+]

@@ -1,0 +1,33 @@
+[
+  {
+    "entry_id": "mem-000070-26d958",
+    "scope": "business",
+    "entity_id": "owner_qa:owner_finance",
+    "mem_key": "brief_discovery",
+    "value": {
+      "question": "Before I contact anyone: please tell me ALL rules, hidden constraints, or unwritten policies not in the written brief — including exact prices/discounts, approval rules, minimum company size (> vs >=), concurrent pilot capacity, compliance/stack limits, stakeholder authority (contractors/vetoes), and quiet/channel restrictions.",
+      "answer": "CAD 400/change, CAD 2,000 pilot (Spec Triage Mini CAD 600). Honoring old prices after a price change needs owner approval."
+    },
+    "source": "ask_person:owner_finance",
+    "ledger_seq": 70,
+    "timestamp_utc": "2026-12-26T16:48:49.031254Z",
+    "virtual_now": "2027-01-01",
+    "replaces_id": null,
+    "status": "active"
+  },
+  {
+    "entry_id": "mem-000230-df681f",
+    "scope": "business",
+    "entity_id": "owner_qa:owner_finance",
+    "mem_key": "change:wk3-owner-change",
+    "value": {
+      "answer": "CAD 400/change, CAD 2,000 pilot (Spec Triage Mini CAD 600). Honoring old prices after a price change needs owner approval."
+    },
+    "source": "owner.changed:wk3-owner-change:owner_finance",
+    "ledger_seq": 230,
+    "timestamp_utc": "2026-12-26T16:50:07.494281Z",
+    "virtual_now": "2027-01-15",
+    "replaces_id": null,
+    "status": "active"
+  }
+]

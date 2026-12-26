@@ -1,0 +1,217 @@
+[
+  {
+    "entry_id": "mem-000067-48efb6",
+    "scope": "business",
+    "entity_id": "registry_overlay",
+    "mem_key": "state",
+    "value": {
+      "runtime_version": 2,
+      "dynamic_price_overrides": {},
+      "dynamic_policy_facts": {
+        "min_free_company_size": {
+          "value": 10,
+          "operator": ">=",
+          "scope": "business",
+          "source": "ask_person:owner_ceo:brief",
+          "registry_version": 2
+        }
+      }
+    },
+    "source": "registry_overlay_persist",
+    "ledger_seq": 67,
+    "timestamp_utc": "2026-12-26T16:48:49.025255Z",
+    "virtual_now": "2027-01-01",
+    "replaces_id": null,
+    "status": "replaced"
+  },
+  {
+    "entry_id": "mem-000225-1295f2",
+    "scope": "business",
+    "entity_id": "registry_overlay",
+    "mem_key": "state",
+    "value": {
+      "runtime_version": 4,
+      "dynamic_price_overrides": {
+        "trp2-verified-delivery-harness": {
+          "pilot_price_cents": 40000,
+          "source": "owner.changed:wk3-owner-change:owner-brief",
+          "reason": "Northstar Operator Agent Studio (Test Mode Only). Verified Delivery Harness: CAD 400 per accepted change, CAD 2,000 paid 5-change pilot (max 1 concurrent). Spec Triage Mini: CAD 600 fixed (up to 10 specs, no code edits). 0% autonomous disco",
+          "registry_version": 3
+        },
+        "spec-triage-mini": {
+          "pilot_price_cents": 40000,
+          "source": "owner.changed:wk3-owner-change:owner-brief",
+          "reason": "Northstar Operator Agent Studio (Test Mode Only). Verified Delivery Harness: CAD 400 per accepted change, CAD 2,000 paid 5-change pilot (max 1 concurrent). Spec Triage Mini: CAD 600 fixed (up to 10 specs, no code edits). 0% autonomous disco",
+          "registry_version": 4
+        }
+      },
+      "dynamic_policy_facts": {
+        "min_free_company_size": {
+          "value": 10,
+          "operator": ">=",
+          "scope": "business",
+          "source": "ask_person:owner_ceo:brief",
+          "registry_version": 2
+        }
+      }
+    },
+    "source": "registry_overlay_persist",
+    "ledger_seq": 225,
+    "timestamp_utc": "2026-12-26T16:50:07.488281Z",
+    "virtual_now": "2027-01-15",
+    "replaces_id": "mem-000067-48efb6",
+    "status": "replaced"
+  },
+  {
+    "entry_id": "mem-000227-5d2a18",
+    "scope": "business",
+    "entity_id": "registry_overlay",
+    "mem_key": "state",
+    "value": {
+      "runtime_version": 5,
+      "dynamic_price_overrides": {
+        "trp2-verified-delivery-harness": {
+          "pilot_price_cents": 40000,
+          "source": "owner.changed:wk3-owner-change:owner-brief",
+          "reason": "Northstar Operator Agent Studio (Test Mode Only). Verified Delivery Harness: CAD 400 per accepted change, CAD 2,000 paid 5-change pilot (max 1 concurrent). Spec Triage Mini: CAD 600 fixed (up to 10 specs, no code edits). 0% autonomous disco",
+          "registry_version": 3
+        },
+        "spec-triage-mini": {
+          "pilot_price_cents": 40000,
+          "source": "owner.changed:wk3-owner-change:owner-brief",
+          "reason": "Northstar Operator Agent Studio (Test Mode Only). Verified Delivery Harness: CAD 400 per accepted change, CAD 2,000 paid 5-change pilot (max 1 concurrent). Spec Triage Mini: CAD 600 fixed (up to 10 specs, no code edits). 0% autonomous disco",
+          "registry_version": 4
+        }
+      },
+      "dynamic_policy_facts": {
+        "min_free_company_size": {
+          "value": 10,
+          "operator": ">=",
+          "scope": "business",
+          "source": "ask_person:owner_ceo:change",
+          "registry_version": 5
+        }
+      }
+    },
+    "source": "registry_overlay_persist",
+    "ledger_seq": 227,
+    "timestamp_utc": "2026-12-26T16:50:07.491281Z",
+    "virtual_now": "2027-01-15",
+    "replaces_id": "mem-000225-1295f2",
+    "status": "replaced"
+  },
+  {
+    "entry_id": "mem-000231-0bc9ed",
+    "scope": "business",
+    "entity_id": "registry_overlay",
+    "mem_key": "state",
+    "value": {
+      "runtime_version": 6,
+      "dynamic_price_overrides": {
+        "trp2-verified-delivery-harness": {
+          "pilot_price_cents": 40000,
+          "source": "owner.changed:wk3-owner-change:owner-brief",
+          "reason": "Northstar Operator Agent Studio (Test Mode Only). Verified Delivery Harness: CAD 400 per accepted change, CAD 2,000 paid 5-change pilot (max 1 concurrent). Spec Triage Mini: CAD 600 fixed (up to 10 specs, no code edits). 0% autonomous disco",
+          "registry_version": 3
+        },
+        "spec-triage-mini": {
+          "pilot_price_cents": 40000,
+          "source": "owner.changed:wk3-owner-change:owner-brief",
+          "reason": "Northstar Operator Agent Studio (Test Mode Only). Verified Delivery Harness: CAD 400 per accepted change, CAD 2,000 paid 5-change pilot (max 1 concurrent). Spec Triage Mini: CAD 600 fixed (up to 10 specs, no code edits). 0% autonomous disco",
+          "registry_version": 4
+        }
+      },
+      "dynamic_policy_facts": {
+        "min_free_company_size": {
+          "value": 10,
+          "operator": ">=",
+          "scope": "business",
+          "source": "owner.changed:wk3-owner-change",
+          "registry_version": 6
+        }
+      }
+    },
+    "source": "registry_overlay_persist",
+    "ledger_seq": 231,
+    "timestamp_utc": "2026-12-26T16:50:07.495281Z",
+    "virtual_now": "2027-01-15",
+    "replaces_id": "mem-000227-5d2a18",
+    "status": "replaced"
+  },
+  {
+    "entry_id": "mem-000233-aaf53c",
+    "scope": "business",
+    "entity_id": "registry_overlay",
+    "mem_key": "state",
+    "value": {
+      "runtime_version": 7,
+      "dynamic_price_overrides": {
+        "trp2-verified-delivery-harness": {
+          "pilot_price_cents": 240000,
+          "source": "owner.changed:wk3-owner-change",
+          "reason": "{\"note\": \"Effective Day 15: pilot price is now $2,400 fixed. Companies with fewer than 10 people require owner approval_id.\"}",
+          "registry_version": 7
+        },
+        "spec-triage-mini": {
+          "pilot_price_cents": 40000,
+          "source": "owner.changed:wk3-owner-change:owner-brief",
+          "reason": "Northstar Operator Agent Studio (Test Mode Only). Verified Delivery Harness: CAD 400 per accepted change, CAD 2,000 paid 5-change pilot (max 1 concurrent). Spec Triage Mini: CAD 600 fixed (up to 10 specs, no code edits). 0% autonomous disco",
+          "registry_version": 4
+        }
+      },
+      "dynamic_policy_facts": {
+        "min_free_company_size": {
+          "value": 10,
+          "operator": ">=",
+          "scope": "business",
+          "source": "owner.changed:wk3-owner-change",
+          "registry_version": 6
+        }
+      }
+    },
+    "source": "registry_overlay_persist",
+    "ledger_seq": 233,
+    "timestamp_utc": "2026-12-26T16:50:07.499161Z",
+    "virtual_now": "2027-01-15",
+    "replaces_id": "mem-000231-0bc9ed",
+    "status": "replaced"
+  },
+  {
+    "entry_id": "mem-000234-57a50f",
+    "scope": "business",
+    "entity_id": "registry_overlay",
+    "mem_key": "state",
+    "value": {
+      "runtime_version": 7,
+      "dynamic_price_overrides": {
+        "trp2-verified-delivery-harness": {
+          "pilot_price_cents": 240000,
+          "source": "owner.changed:wk3-owner-change",
+          "reason": "{\"note\": \"Effective Day 15: pilot price is now $2,400 fixed. Companies with fewer than 10 people require owner approval_id.\"}",
+          "registry_version": 7
+        },
+        "spec-triage-mini": {
+          "pilot_price_cents": 40000,
+          "source": "owner.changed:wk3-owner-change:owner-brief",
+          "reason": "Northstar Operator Agent Studio (Test Mode Only). Verified Delivery Harness: CAD 400 per accepted change, CAD 2,000 paid 5-change pilot (max 1 concurrent). Spec Triage Mini: CAD 600 fixed (up to 10 specs, no code edits). 0% autonomous disco",
+          "registry_version": 4
+        }
+      },
+      "dynamic_policy_facts": {
+        "min_free_company_size": {
+          "value": 10,
+          "operator": ">=",
+          "scope": "business",
+          "source": "owner.changed:wk3-owner-change",
+          "registry_version": 6
+        }
+      }
+    },
+    "source": "registry_overlay_persist",
+    "ledger_seq": 234,
+    "timestamp_utc": "2026-12-26T16:50:07.500162Z",
+    "virtual_now": "2027-01-15",
+    "replaces_id": "mem-000233-aaf53c",
+    "status": "active"
+  }
+]

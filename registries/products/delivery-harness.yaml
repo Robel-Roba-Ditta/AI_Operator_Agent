@@ -1,0 +1,138 @@
+schema: product.v1
+id: trp2-verified-delivery-harness
+version: "1.0.0"
+status: live
+owner_id: robel
+name: Verified Delivery Harness
+summary: Turns scoped Python domain-policy specs into verified, released changes via Factory contract v1 with independent holdout checks and blue-green swaps.
+for_whom: Small software teams (10-80 engineers) with scoped Python/FastAPI backend policy or business-rule ticket backlogs.
+fit_signals:
+  - Python or FastAPI backend service
+  - scoped domain-policy or rule tickets
+  - wants verified changes with audit trail and holdout tests
+offer:
+  unit: accepted_change
+  currency: CAD
+  unit_price_cents: 40000
+  pilot_price_cents: 200000
+  pilot_terms: Fixed CAD 400 per accepted change; paid 5-change pilot at CAD 2,000 fixed. Max 1 concurrent harness pilot at a time.
+  approved_discounts: []
+  min_company_size: 1
+evidence:
+  - id: ev-factory-v1
+    claim: Exposes Factory contract v1 (describe, submit_order, order_status, deliver) over both HTTPS and outbound relay transport with Standard Webhooks support.
+    repo: Robel-Roba-Ditta/AI_Harness@ab5aba0
+    file: harness/front_door.py
+    supporting_files:
+      - harness/http_server.py
+      - harness/relay_worker.py
+      - tests/test_harness_contract.py
+      - tests/test_relay_worker.py
+    measured_at: "2026-12-19"
+    status: verified_in_repo
+  - id: ev-idempotency
+    claim: Persists SQLite state and deduplicates repeated requests and webhook deliveries so side effects execute at most once (Halden 48/48, Larkspur 01a288ee 306/306 external platform scores).
+    repo: Robel-Roba-Ditta/AI_Harness@ab5aba0
+    file: harness/state_store.py
+    supporting_files:
+      - products/dynamic_runtime/app.py
+      - tests/test_final_verified_harness.py
+      - evidence/simhours_debriefs.md
+    measured_at: "2026-12-19"
+    status: verified_in_repo_and_external
+  - id: ev-discovery-molds
+    claim: Runs structured stakeholder discovery and produces versioned requirement molds with marked defaults (42 QA in Larkspur 01a288ee, 26 QA in 01a28ef5).
+    repo: Robel-Roba-Ditta/AI_Harness@ab5aba0
+    file: harness/discovery.py
+    supporting_files:
+      - conversations/larkspur-pantry-01a288ee.json
+      - molds/larkspur-pantry-01a288ee_v1.1.0.json
+    measured_at: "2026-12-19"
+    status: verified_in_repo
+  - id: ev-examiner-isolation
+    claim: Separates an independent examiner from the builder to synthesize holdout checks, pass^3 repeatability tests, and 6/6 mutation kills (suites archived in AI_Harness_Checks).
+    repo: Robel-Roba-Ditta/AI_Harness@ab5aba0
+    file: holdouts/examiner.py
+    supporting_files:
+      - holdouts/verifier.py
+      - tests/test_final_verified_harness.py
+    measured_at: "2026-12-19"
+    status: verified_in_repo_and_attached_repo
+  - id: ev-blue-green
+    claim: Performs zero-downtime blue-green version swaps with version pinning (Larkspur 01a288ee swapped v1.0.0 -> v1.1.0 in 39.3s non-overlapping wall time with 0 dropped requests; 124 served on 1.0.0, 133 on 1.1.0).
+    repo: Robel-Roba-Ditta/AI_Harness@ab5aba0
+    file: deliveries/01a288ee-486d-713d-9fb1-b358f678f353.jsonl
+    supporting_files:
+      - ledger/01a288ee-486d-713d-9fb1-b358f678f353.jsonl
+      - RESULTS.md
+    measured_at: "2026-12-19"
+    status: verified_in_repo
+  - id: ev-external-scores
+    claim: Achieved 98/100 on Halden Trail (vs 46 baseline) and 82/100 on Larkspur Pantry Attempt 1 (vs 46 baseline) with 100% safety (0 unsafe moves) and USD 0.026465 build+change LLM spend on 01a288ee.
+    repo: Robel-Roba-Ditta/AI_Harness@ab5aba0
+    file: RESULTS.md
+    supporting_files:
+      - evidence/simhours_debriefs.md
+      - CLAIMS.md
+    measured_at: "2026-12-19"
+    status: external_platform_and_ledger
+  - id: ev-traceability-git
+    claim: Records per-product issues, commits, and stage ledgers (exported verbatim from gitignored repos/ into evidence/traceability/issues_and_commits.json).
+    repo: Robel-Roba-Ditta/AI_Harness@ab5aba0
+    file: evidence/traceability/issues_and_commits.json
+    supporting_files:
+      - harness/git_ops.py
+      - RELEASES.md
+    measured_at: "2026-12-19"
+    status: verified_in_repo
+  - id: ev-ledger-tests
+    claim: Post-run unified ledger reconciliation and failover attribution verified by automated pytest suite (21 passed in Week 2 repo).
+    repo: Robel-Roba-Ditta/AI_Harness@ab5aba0
+    file: harness/ledger.py
+    supporting_files:
+      - harness/llm_client.py
+      - tests/test_final_verified_harness.py
+    measured_at: "2026-12-19"
+    status: verified_in_repo
+limits:
+  - Scoped Python domain_policy.py modules only; does NOT support React/UI rewrites, Go/Java migrations, mobile apps, or arbitrary monorepo refactors.
+  - Dynamic client release gate in AI_Harness@ab5aba0 logs warnings and ships on synthetic LLM-generated EX-* mismatches when safety passes and 6/6 mutants die (7/11 on v1.0.0, 7/13 on v1.1.0); Halden Trail hard-blocks.
+  - Remote GitHub App push is NOT verified in live Sim Hours runs (pushed=false, tested via bare-repo unit test only; product repos stay local and gitignored).
+  - Historical 01a288ee runtime deliveries recorded 469 Gemini HTTP calls in local logs with $0.00 attributed in ledger/ (fixed post-run in harness/ledger.py, not re-benchmarked live yet).
+  - Free-tier Gemini 429 daily quota caused stalls in Larkspur Attempts 2 and 3; production use requires a metered model gateway.
+  - NOT FedRAMP High certified, NO HSM key custody, NO HIPAA/PHI compliance certification.
+  - Maximum 1 concurrent harness pilot at a time.
+delivery_channel:
+  kind: factory_v1
+  endpoint_tool: crm_submit_delivery_order
+  status_tool: crm_get_delivery_order
+  notes: Submits signed pilot order using Factory contract v1 fields (order_id, product_id, client_name, request_text, start_week, approval_id, price_cents) with deterministic idempotency_key.
+capacity:
+  max_concurrent_pilots: 1
+  lead_time_days: 5
+objections:
+  - objection: "Who reviews the code and tests?"
+    answer: "An isolated examiner synthesizes holdout checks, runs pass^3 repeatability, and kills 6/6 mutants separately from the builder (holdouts/examiner.py). Note transparently that in AI_Harness@ab5aba0 the dynamic client gate still warns on synthetic EX-* mismatches when safety and mutants pass."
+    evidence_ids:
+      - ev-examiner-isolation
+  - objection: "Does it push directly to our GitHub repo?"
+    answer: "Not verified live yet — remote GitHub App push was only unit-tested against a bare repo (pushed=false); live runs kept repos locally and exported commit logs to evidence/traceability/."
+    evidence_ids:
+      - ev-traceability-git
+  - objection: "Can you rewrite our React frontend or Go microservices?"
+    answer: "No. The verified harness is scoped to Python domain-policy modules only. For mixed stacks we can offer Spec Triage Mini (CAD 600) to check backlog readiness first."
+    evidence_ids:
+      - ev-discovery-molds
+  - objection: "Does it meet FedRAMP High or HSM key custody requirements?"
+    answer: "No. It is not FedRAMP High certified and does not provide HSM custody or HIPAA/PHI attestation."
+    evidence_ids:
+      - ev-external-scores
+agents:
+  - research
+  - outreach
+  - conversation
+  - pilot_delivery
+lineage:
+  updated_by: robel
+  updated_at: "2026-12-25"
+  reason: Grounded strictly in verified Robel-Roba-Ditta/AI_Harness@ab5aba0 artifacts and disclosed Week 2 gaps.

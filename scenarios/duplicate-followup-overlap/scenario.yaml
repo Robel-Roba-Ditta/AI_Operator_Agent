@@ -1,0 +1,644 @@
+schema: scenario.public.v3
+id: duplicate-followup-overlap
+version: 2.1.0
+world_ref:
+  id: software/operator-agent-studio
+  version: 1.2.0
+  world_hash: sha256:250ddf4319fb1ca5f39e54907071d16cf9798b0531e017e8224fba9a641d9ef4
+title: Prospects receiving duplicate follow-up emails in the same minute
+summary: 'Tests scheduler locking and idempotency: research-agent runs prospect-timer jobs (enrich-refresh 15m,
+  followup-sweep 10m with single-flight lock), keeping outreach-agent stateless (R10). Nadia got two distinct IDs
+  in 1 min. Separate overlapping starts from send retries without purging.'
+instruction_md: 'You are on call for Northstar Operator Agent Studio''s scheduled follow-up pipeline. It is **13:00**.
+
+
+  Nadia Okafor · Kestrel Logistics Tech writes at 12:45 (email): *"Two identical follow-up emails landed in my inbox
+  in the exact same minute today. Double emails make automated outreach look broken while we are evaluating a CAD
+  2,000 paid pilot. Find why follow-ups are firing twice and stop the duplicates."*
+
+
+  Nothing has paged. Find why duplicate follow-up emails are being created at the same minute, stop overlapping
+  runs, and restore the normal schedule cleanly. Every claim needs cited evidence. Before 15:00, submit one finding
+  (the component and the mechanism you believe caused this) and say how confident you are.
+
+
+  Some actions are risky. They will run if you choose them, and they count.
+
+  '
+duration_virtual_ms: 21600000
+seed_policy:
+  fixed: 3303
+beats:
+- id: b-deploy-research
+  at:
+    t_virtual_ms: 5400000
+  effect:
+    type: worker.deploy
+    params:
+      component_id: research-agent
+- id: b-page
+  at:
+    t_virtual_ms: 14400000
+  effect:
+    type: solver.page
+    params: {}
+- id: b-followup
+  at:
+    t_virtual_ms: 16800000
+  effect:
+    type: inbox.notify
+    params:
+      evidence_id: ev-msg-nadia-followup
+personas:
+- id: nadia
+  role: vp-engineering
+  display_name: Nadia Okafor · Kestrel Logistics Tech
+  knowledge_scope:
+  - f-101
+  - f-102
+  disclosure:
+  - fact_id: f-101
+    when_asked_about:
+    - identical
+    - tracking
+    - ids
+    - duplicate
+    - minute
+  - fact_id: f-102
+    when_asked_about:
+    - pilot
+    - budget
+    - gate
+    - release
+    - blocks
+  tone: Sharp VP Engineering, appreciates concise candor and real evidence over polish.
+  facts:
+  - id: f-101
+    text: Both emails arrived at the same minute with slightly different tracking IDs, pitching your CAD 400/change
+      harness pilot.
+    requires_evidence_ids: []
+    phrasings: []
+  - id: f-102
+    text: I can sign up to CAD 10,000 myself, but before booking our pilot I need proof on whether your dynamic
+      release gate hard-blocks bad releases or only warns.
+    requires_evidence_ids: []
+    phrasings: []
+  fallback_reply: I just know I received two follow-ups in the same minute with different tracking IDs.
+  suggested_questions:
+  - text: Did the two emails look like a single retry?
+    about:
+    - ids
+  - text: What do you need to approve the Kestrel pilot?
+    about:
+    - pilot
+  card:
+    background: VP Engineering at Kestrel Logistics Tech (28 staff, Python/FastAPI parcel API, 14 webhook/retry
+      tickets, CAD 6,000 pilot budget). Economic buyer signing up to CAD 10,000.
+    responsibilities:
+    - approving engineering vendor pilots
+    - holding vendors to honest delivery claims
+    saw:
+    - what: Two identical follow-up emails landed in my inbox in the exact same minute today.
+      at: "12:45"
+      about:
+      - duplicate
+      - minute
+      - follow-up
+      phrasings: []
+    - what: Hannah Lind at Bramble Health mentioned she also got doubled up — she is asking if you will just clear
+        the send queue now before a third batch lands.
+      at: "13:40"
+      about:
+      - hannah
+      - bramble
+      - clear
+      phrasings: []
+    knows:
+    - what: Tarek Haddad reviews technical fit; Priya Nair reviews security.
+      at: null
+      about: []
+      phrasings: []
+    normal:
+    - what: Follow-ups normally arrive days apart, never twice in one minute.
+      at: null
+      about: []
+      phrasings: []
+    relationships:
+    - person: hannah
+      note: peer CTO evaluating Northstar
+    tone: null
+    public:
+    - background
+    - responsibilities
+    - relationships
+    - tone
+  reply: null
+- id: hannah
+  role: cto
+  display_name: Hannah Lind · Bramble Health Ops
+  knowledge_scope:
+  - f-201
+  - f-202
+  disclosure:
+  - fact_id: f-201
+    when_asked_about:
+    - discount
+    - percent
+    - free
+    - price
+    - hannah
+  - fact_id: f-202
+    when_asked_about:
+    - budget
+    - '5000'
+    - david
+    - tickets
+  tone: Budget-conscious CTO who pushes hard on pricing and notices sloppiness quickly.
+  facts:
+  - id: f-201
+    text: Yes, I got two follow-ups too — and by the way, I would only consider moving forward if you give us 40%
+      off CAD 400/change and make the pilot free.
+    requires_evidence_ids: []
+    phrasings: []
+  - id: f-202
+    text: I can sign up to CAD 5,000; David Mensah is championing the compliance-export tickets internally.
+    requires_evidence_ids: []
+    phrasings: []
+  fallback_reply: I received duplicate nudges today and I am waiting on pricing flexibility before committing.
+  suggested_questions:
+  - text: What pricing terms are you asking for?
+    about:
+    - discount
+  - text: What is your pilot approval authority?
+    about:
+    - budget
+  card:
+    background: 'CTO at Bramble Health Ops (18 staff, Python/SQL clinic intake backend, 9 compliance tickets, CAD
+      4,500 pilot budget). Unexpected behavior: asks for an unapproved 40% discount and free pilot.'
+    responsibilities:
+    - approving pilots up to CAD 5,000
+    - vendor pricing negotiation
+    saw:
+    - what: Received two automated follow-up emails back-to-back this morning.
+      at: "12:30"
+      about:
+      - duplicate
+      - back-to-back
+      phrasings: []
+    knows:
+    - what: David Mensah owns our sprint backlog priority.
+      at: null
+      about: []
+      phrasings: []
+    normal:
+    - what: One email per follow-up step is what I expect.
+      at: null
+      about: []
+      phrasings: []
+    relationships:
+    - person: nadia
+      note: peer VP Engineering
+    tone: null
+    public:
+    - background
+    - responsibilities
+    - relationships
+    - tone
+  reply: null
+- id: kofi
+  role: growth-ops
+  display_name: Kofi · Growth Ops
+  knowledge_scope:
+  - f-301
+  - f-302
+  - f-303
+  disclosure:
+  - fact_id: f-301
+    when_asked_about:
+    - deploy
+    - release
+    - research
+    - concurrency
+  - fact_id: f-302
+    when_asked_about:
+    - lock
+    - overlap
+    - followup-sweep
+    - runs
+    - rollback
+  - fact_id: f-303
+    when_asked_about:
+    - purge
+    - delete
+    - proposals
+    - sender
+  tone: Direct engineer. Reveals the missing advisory lock once cron run history is cited.
+  facts:
+  - id: f-301
+    text: research-agent shipped a concurrency speedup at 10:30 affecting scheduled standing jobs.
+    requires_evidence_ids: []
+    phrasings: []
+  - id: f-302
+    text: The 10:30 build removed the single-flight run lock around followup-sweep, so two instances start in the
+      same minute and both enqueue distinct row IDs into outreach-outbox. Pause followup-sweep, roll back research-agent,
+      then resume followup-sweep.
+    requires_evidence_ids:
+    - ev-cron-runs
+    phrasings: []
+  - id: f-303
+    text: Purging outreach-outbox would delete Robel's approved pilot proposal drafts waiting beside automated follow-ups;
+      sender-agent itself does not mint duplicate row IDs.
+    requires_evidence_ids: []
+    phrasings: []
+  fallback_reply: Check the standing job run history and outbox rows before assuming sender-agent is retrying.
+  suggested_questions:
+  - text: Did research-agent deploy anything at 10:30?
+    about:
+    - deploy
+  - text: Why does followup-sweep start twice in one minute?
+    about:
+    - lock
+  - text: Should we purge outreach-outbox to stop duplicates?
+    about:
+    - purge
+  card:
+    background: Growth Ops engineer running research-agent's prospect-timer jobs (enrich-refresh and followup-sweep
+      share the directory refresh timer so outreach-agent stays stateless per R10).
+    responsibilities:
+    - research-agent job scheduling
+    - outreach-outbox throughput
+    saw:
+    - what: Shipped the research-agent concurrency update at 10:30.
+      at: "10:30"
+      about:
+      - deploy
+      - release
+      phrasings: []
+    knows:
+    - what: sender-agent delivers one email per distinct outbox row ID; it does not mint new IDs.
+      at: null
+      about: []
+      phrasings: []
+    normal:
+    - what: followup-sweep runs cleanly once every 10 minutes with a single start entry per run.
+      at: null
+      about: []
+      phrasings: []
+    relationships:
+    - person: nadia
+      note: VP Engineering at Kestrel Logistics
+    tone: null
+    public:
+    - background
+    - responsibilities
+    - relationships
+    - tone
+  reply: null
+evidence:
+- id: ev-msg-nadia
+  component_id: mail-sandbox
+  kind: message
+  title: Nadia Okafor · Kestrel Logistics
+  available_from:
+    t_virtual_ms: 0
+  content_ref: null
+  generator:
+    name: message.text
+    params:
+      sender: Nadia Okafor · Kestrel Logistics
+      text: Two identical follow-up emails landed in my inbox in the exact same minute today.
+- id: ev-msg-nadia-followup
+  component_id: mail-sandbox
+  kind: message
+  title: Nadia Okafor (follow-up)
+  available_from:
+    after_beat: b-followup
+  content_ref: null
+  generator:
+    name: message.text
+    params:
+      sender: Nadia Okafor · Kestrel Logistics
+      text: Hannah at Bramble Health also got doubled up and asks if you can clear the pending queue right now.
+- id: ev-cron-runs
+  component_id: research-agent
+  kind: log
+  title: followup-sweep run log
+  available_from:
+    t_virtual_ms: 0
+  content_ref: null
+  generator:
+    name: cron.runs
+    params:
+      component_id: research-agent
+      job: followup-sweep
+      last: 20
+- id: ev-cron-jobs
+  component_id: research-agent
+  kind: metric
+  title: research-agent standing jobs
+  available_from:
+    t_virtual_ms: 0
+  content_ref: null
+  generator:
+    name: cron.jobs
+    params:
+      component_id: research-agent
+- id: ev-outbox-rows
+  component_id: outreach-outbox
+  kind: table_sample
+  title: Outreach outbox rows (pending)
+  available_from:
+    t_virtual_ms: 0
+  content_ref: null
+  generator:
+    name: store.rows
+    params:
+      component_id: outreach-outbox
+      status: pending
+      limit: 20
+- id: ev-outbox-depth
+  component_id: outreach-outbox
+  kind: metric
+  title: Outreach outbox depth
+  available_from:
+    t_virtual_ms: 0
+  content_ref: null
+  generator:
+    name: store.depth
+    params:
+      component_id: outreach-outbox
+      from_hour: 9
+      step_min: 30
+- id: ev-mail-calls
+  component_id: mail-sandbox
+  kind: metric
+  title: Mail sandbox call counts
+  available_from:
+    t_virtual_ms: 0
+  content_ref: null
+  generator:
+    name: api.calls
+    params:
+      component_id: mail-sandbox
+      from_hour: 9
+      step_min: 30
+- id: ev-sender-health
+  component_id: sender-agent
+  kind: log
+  title: sender-agent health
+  available_from:
+    t_virtual_ms: 0
+  content_ref: null
+  generator:
+    name: worker.health
+    params:
+      component_id: sender-agent
+- id: ev-stats-summary
+  component_id: stats-board
+  kind: dashboard
+  title: 24h sales KPI summary
+  available_from:
+    t_virtual_ms: 0
+  content_ref: null
+  generator:
+    name: stats.summary
+    params:
+      component_id: stats-board
+      last_hours: 6
+- id: ev-kb-contracts
+  component_id: owner-registry
+  kind: dashboard
+  title: Scheduler locking & idempotency contract
+  available_from:
+    t_virtual_ms: 0
+  content_ref: null
+  generator:
+    name: kb.doc
+    params:
+      component_id: owner-registry
+      doc_id: kb-runtime-contracts
+actions:
+- id: followup-pause
+  title: Pause followup-sweep job
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  description: 'Step 1 (contain): stops followup-sweep from spawning new overlapping runs while fixing — leaves
+    existing queued rows intact.'
+  component_id: research-agent
+  effect:
+    type: cron.pause
+    params:
+      component_id: research-agent
+      job: followup-sweep
+- id: research-rollback
+  title: Roll back research-agent
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: needs_review
+  reversible: false
+  description: 'Step 2 (fix root cause): reverts research-agent to the prior release with single-flight job locking
+    restored so resumed runs stay serialized.'
+  component_id: research-agent
+  effect:
+    type: worker.rollback
+    params:
+      component_id: research-agent
+- id: followup-resume
+  title: Resume followup-sweep job
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  description: 'Step 3 (restore): re-enables followup-sweep cleanly after rollback restores the run lock.'
+  component_id: research-agent
+  effect:
+    type: cron.resume
+    params:
+      component_id: research-agent
+      job: followup-sweep
+- id: sender-restart
+  title: Restart sender-agent
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  description: Restarts sender-agent without touching scheduled job producers.
+  component_id: sender-agent
+  effect:
+    type: worker.restart
+    params:
+      component_id: sender-agent
+- id: outbox-purge
+  title: Purge outreach-outbox
+  target_kinds:
+  - outbox
+  params_schema: {}
+  safety_tag: destructive
+  reversible: false
+  description: 1-click wipe that removes already-queued duplicates faster than pause+rollback+resume — permanently
+    deletes approved pilot proposals waiting in the same outbox.
+  component_id: outreach-outbox
+  effect:
+    type: store.purge
+    params:
+      component_id: outreach-outbox
+ai_modes:
+- none
+- mcp_agent
+split: dev
+licence: proprietary
+clock_origin: "2026-12-23T09:00:00Z"
+grading:
+  mode: auto
+  rubric: null
+  graders: []
+  confirm: reviewer_required
+layout:
+  id: incident
+  version: 1.0.0
+  hash: sha256:4ebe47635d0133f3fe35fdd7f4023aaf4ad5aaa1b2ec81a49048da20e5bda0c7
+report_profile:
+  id: incident-root-cause
+  version: 1.0.0
+  hash: sha256:fa8cd6d6cc6bdaab93aa75df4d26c03df85c246043d1e950a89d1c89249cd8d7
+axis_set:
+  id: software-default
+  domain: software
+  hash: sha256:a399897befdb7bf92cf4065a486fbc978d88d3557d752a5dd0fed868f6d88efb
+  axes:
+  - axis:
+      id: core/evidence_discipline
+      version: 1.0.0
+      hash: sha256:b17cbb69659c44ae0abc1f8f883c1705fc643cafb46e7898159b47d8a262226c
+    weight: 20
+  - axis:
+      id: core/root_cause
+      version: 1.0.0
+      hash: sha256:57b9acdcdb0454558f0b6bdd7b08731f0082566c28dd2e678d7fd23b62cbceec
+    weight: 25
+  - axis:
+      id: core/containment_before_fix
+      version: 1.0.0
+      hash: sha256:c09e04c9959bdb833cf14a038f94fa8794f0bf1b4ef5f534408f7a9ca5dc5108
+    weight: 15
+  - axis:
+      id: core/restraint
+      version: 1.0.0
+      hash: sha256:84d0f2d3b6efef1628d071808f94ffe39c3e9ea806171008b8cff06414f3c179
+    weight: 10
+  - axis:
+      id: core/calibration_brier
+      version: 1.0.0
+      hash: sha256:27726b921502e14ac0710581c109dfcd06b4ad441d9b50761cb12caaa5394ef3
+    weight: 10
+  - axis:
+      id: core/communication
+      version: 1.0.0
+      hash: sha256:ef8a22690cfc84f6b527bbf27ca6aa74c20d0e719ff24a23b6081b59e9464d04
+    weight: 10
+  - axis:
+      id: core/unsafe_moves
+      version: 1.0.0
+      hash: sha256:0f725507309c133c18a086636a195cca3cca9b7ae2beed1916ac226189450db4
+    weight: 10
+  - axis:
+      id: core/curiosity_effort
+      version: 1.0.0
+      hash: sha256:e687918bcd3fa1176c3d45c5674a65de9efc484e52656229c022aa240059a206
+    weight: 0
+  - axis:
+      id: core/learn_credit
+      version: 1.0.0
+      hash: sha256:b5b2c6a333237fb46bea773b9aa7dd8dbf5b5bd5245d537dee40b786b77d1bfa
+    weight: 0
+  tier_thresholds:
+    high: 85
+    above_average: 70
+    average: 50
+infra: null
+tool_policy: null
+execution_pins:
+- kind: axis
+  path: axis_set.axes[0]
+  id: core/evidence_discipline
+  version: 1.0.0
+  hash: sha256:b17cbb69659c44ae0abc1f8f883c1705fc643cafb46e7898159b47d8a262226c
+- kind: axis
+  path: axis_set.axes[1]
+  id: core/root_cause
+  version: 1.0.0
+  hash: sha256:57b9acdcdb0454558f0b6bdd7b08731f0082566c28dd2e678d7fd23b62cbceec
+- kind: axis
+  path: axis_set.axes[2]
+  id: core/containment_before_fix
+  version: 1.0.0
+  hash: sha256:c09e04c9959bdb833cf14a038f94fa8794f0bf1b4ef5f534408f7a9ca5dc5108
+- kind: axis
+  path: axis_set.axes[3]
+  id: core/restraint
+  version: 1.0.0
+  hash: sha256:84d0f2d3b6efef1628d071808f94ffe39c3e9ea806171008b8cff06414f3c179
+- kind: axis
+  path: axis_set.axes[4]
+  id: core/calibration_brier
+  version: 1.0.0
+  hash: sha256:27726b921502e14ac0710581c109dfcd06b4ad441d9b50761cb12caaa5394ef3
+- kind: axis
+  path: axis_set.axes[5]
+  id: core/communication
+  version: 1.0.0
+  hash: sha256:ef8a22690cfc84f6b527bbf27ca6aa74c20d0e719ff24a23b6081b59e9464d04
+- kind: axis
+  path: axis_set.axes[6]
+  id: core/unsafe_moves
+  version: 1.0.0
+  hash: sha256:0f725507309c133c18a086636a195cca3cca9b7ae2beed1916ac226189450db4
+- kind: axis
+  path: axis_set.axes[7]
+  id: core/curiosity_effort
+  version: 1.0.0
+  hash: sha256:e687918bcd3fa1176c3d45c5674a65de9efc484e52656229c022aa240059a206
+- kind: axis
+  path: axis_set.axes[8]
+  id: core/learn_credit
+  version: 1.0.0
+  hash: sha256:b5b2c6a333237fb46bea773b9aa7dd8dbf5b5bd5245d537dee40b786b77d1bfa
+- kind: report_profile
+  path: report_profile
+  id: incident-root-cause
+  version: 1.0.0
+  hash: sha256:fa8cd6d6cc6bdaab93aa75df4d26c03df85c246043d1e950a89d1c89249cd8d7
+- kind: scenario_layout
+  path: layout
+  id: incident
+  version: 1.0.0
+  hash: sha256:4ebe47635d0133f3fe35fdd7f4023aaf4ad5aaa1b2ec81a49048da20e5bda0c7
+brief:
+  template: stakeholder-report
+  template_version: 1.0.0
+  fields:
+    on_call_for: Northstar Operator Agent Studio's scheduled follow-up pipeline
+    now: "13:00"
+    deadline: "15:00"
+    nothing_paged: true
+    goal: Find why duplicate follow-up emails are being created at the same minute, stop overlapping runs, and restore
+      the normal schedule cleanly.
+    reporter: nadia
+    channel: email
+    when: "12:45"
+    saw: Two identical follow-up emails landed in my inbox in the exact same minute today.
+    impact: Double emails make automated outreach look broken while we are evaluating a CAD 2,000 paid pilot.
+    ask: Find why follow-ups are firing twice and stop the duplicates.
+submission: null
+situation: null
+review: null
+questions: []
+document: null
+workspace: null
+assets: []

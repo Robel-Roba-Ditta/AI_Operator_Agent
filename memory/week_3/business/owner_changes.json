@@ -1,0 +1,21 @@
+[
+  {
+    "entry_id": "mem-000235-a5f9c7",
+    "scope": "business",
+    "entity_id": "owner_changes",
+    "mem_key": "wk3-owner-change",
+    "value": {
+      "payload": {
+        "note": "Effective Day 15: pilot price is now $2,400 fixed. Companies with fewer than 10 people require owner approval_id."
+      },
+      "registry_version": 7,
+      "superseded_draft_quotes": 0
+    },
+    "source": "owner.changed:wk3-owner-change",
+    "ledger_seq": 235,
+    "timestamp_utc": "2026-12-26T16:50:07.504162Z",
+    "virtual_now": "2027-01-15",
+    "replaces_id": null,
+    "status": "active"
+  }
+]

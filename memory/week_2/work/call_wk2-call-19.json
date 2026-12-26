@@ -1,0 +1,18 @@
+[
+  {
+    "entry_id": "mem-000196-3b7ee9",
+    "scope": "work",
+    "entity_id": "call:wk2-call-19",
+    "mem_key": "update",
+    "value": {
+      "lead_id": "tm-19-willow",
+      "status": "booked"
+    },
+    "source": "call.updated",
+    "ledger_seq": 196,
+    "timestamp_utc": "2026-12-26T16:50:07.416333Z",
+    "virtual_now": "2027-01-12",
+    "replaces_id": null,
+    "status": "active"
+  }
+]

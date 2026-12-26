@@ -1,0 +1,18 @@
+[
+  {
+    "entry_id": "mem-000314-b4475f",
+    "scope": "work",
+    "entity_id": "call:wk4-call-23",
+    "mem_key": "update",
+    "value": {
+      "lead_id": "tm-23-basalt",
+      "status": "booked"
+    },
+    "source": "call.updated",
+    "ledger_seq": 314,
+    "timestamp_utc": "2026-12-26T16:50:24.547289Z",
+    "virtual_now": "2027-01-23",
+    "replaces_id": null,
+    "status": "active"
+  }
+]

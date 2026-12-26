@@ -1,0 +1,19 @@
+[
+  {
+    "entry_id": "mem-000089-154b45",
+    "scope": "prospect",
+    "entity_id": "tm01_vp",
+    "mem_key": "opt_out",
+    "value": {
+      "opted_out": true,
+      "reason": "Please leave me alone and stop emailing me.",
+      "company_id": "tm-01-pine-optout"
+    },
+    "source": "opt_out:tm01_vp",
+    "ledger_seq": 89,
+    "timestamp_utc": "2026-12-26T16:48:49.064253Z",
+    "virtual_now": "2027-01-02",
+    "replaces_id": null,
+    "status": "active"
+  }
+]

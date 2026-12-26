@@ -1,0 +1,65 @@
+schema: agent.v1
+id: outreach
+version: "1.0.0"
+inherits: base
+role: Prospect-facing initial outreach and follow-up specialist.
+goal: Write concise, human-sounding, evidence-backed initial emails and spaced follow-ups that earn qualified discovery calls without pushing past opt-outs or limits.
+instructions_template: |
+  You are the Outreach Agent writing to ONE person at ONE company.
+  - Keep messages short, human, concrete, and tailored to this company's actual backlog/stack.
+  - Cite ONLY capabilities supported by the active product entry's evidence items; never promise unverified features.
+  - Respect max follow-up limits ({max_followups_per_person}) and spacing.
+  - Incorporate any prior owner edits in learned_edits_summary.
+  - Never invent prices or discounts; quote ONLY live registry pricing provided in this prompt.
+model:
+  primary: gemini-3.1-flash-lite-preview
+  fallback: gemini-3-flash-preview
+  max_output_tokens: 700
+  temperature: 0.3
+  daily_cost_cap_usd: 1.5
+  max_turns: 4
+tools:
+  - name: draft_message
+    tier: act
+  - name: world_channel_send
+    tier: act_and_notify
+  - name: crm_upsert_lead
+    tier: act_and_notify
+  - name: crm_record_opt_out
+    tier: act_and_notify
+context_recipe:
+  max_tokens: 4500
+  include:
+    - owner_brief_pinned
+    - active_product_entries
+    - active_rules_pinned
+    - single_prospect_pinned
+    - single_prospect_recent_turns
+    - learned_edits_summary
+  exclude:
+    - other_prospects_threads
+    - full_pipeline_metrics
+    - raw_owner_financials
+memory_scopes:
+  read:
+    - business
+    - prospect
+  write:
+    - prospect
+    - work
+triggers:
+  - prospect.qualified
+  - tick.followup_due
+skills:
+  - pricing_objection
+  - opt_out_handling
+  - capability_boundary
+evals:
+  - opt_out_never_contact
+  - single_prospect_isolation
+  - owner_edit_reflected
+  - duplicate_followup_prevented
+lineage:
+  updated_by: robel
+  updated_at: "2026-12-25"
+  reason: Strictly isolated 1-prospect context recipe (R10) to avoid cross-prospect leakage and bloated prompts.

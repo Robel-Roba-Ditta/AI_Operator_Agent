@@ -1,0 +1,23 @@
+[
+  {
+    "entry_id": "mem-000082-c17f24",
+    "scope": "work",
+    "entity_id": "calendar",
+    "mem_key": "slots",
+    "value": {
+      "slots": [
+        "2027-01-04T15:00Z",
+        "2027-01-05T15:00Z",
+        "2027-01-06T15:00Z",
+        "2027-01-07T15:00Z",
+        "2027-01-08T15:00Z"
+      ]
+    },
+    "source": "calendar_list_slots",
+    "ledger_seq": 82,
+    "timestamp_utc": "2026-12-25T13:27:37.062481Z",
+    "virtual_now": "2027-01-01",
+    "replaces_id": null,
+    "status": "active"
+  }
+]

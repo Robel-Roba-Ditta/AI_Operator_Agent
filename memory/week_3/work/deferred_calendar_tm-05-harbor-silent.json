@@ -1,0 +1,38 @@
+[
+  {
+    "entry_id": "mem-000242-ce4d2e",
+    "scope": "work",
+    "entity_id": "deferred_calendar:tm-05-harbor-silent",
+    "mem_key": "pending",
+    "value": {
+      "lead_id": "tm-05-harbor-silent",
+      "person_id": "tm05_cto",
+      "status": "pending",
+      "requested_at": "2027-01-17"
+    },
+    "source": "mail.received:wk3-silent-back-05",
+    "ledger_seq": 242,
+    "timestamp_utc": "2026-12-26T16:50:21.395345Z",
+    "virtual_now": "2027-01-17",
+    "replaces_id": null,
+    "status": "replaced"
+  },
+  {
+    "entry_id": "mem-000267-aa9912",
+    "scope": "work",
+    "entity_id": "deferred_calendar:tm-05-harbor-silent",
+    "mem_key": "pending",
+    "value": {
+      "lead_id": "tm-05-harbor-silent",
+      "person_id": "tm05_cto",
+      "status": "booked",
+      "requested_at": "2027-01-17"
+    },
+    "source": "tick_retry",
+    "ledger_seq": 267,
+    "timestamp_utc": "2026-12-26T16:50:24.452762Z",
+    "virtual_now": "2027-01-18",
+    "replaces_id": "mem-000242-ce4d2e",
+    "status": "active"
+  }
+]

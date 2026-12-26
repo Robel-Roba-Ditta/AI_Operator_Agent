@@ -1,0 +1,19 @@
+[
+  {
+    "entry_id": "mem-000216-5de63a",
+    "scope": "business",
+    "entity_id": "learned_edits",
+    "mem_key": "edit_215",
+    "value": {
+      "source": "owner_approval:apr-fb911bc3fe549a3b",
+      "lesson": "No 40% discounts; keep standard CAD 2,000 pilot pricing.",
+      "edited_excerpt": "Offer standard CAD 2,000 5-change pilot or CAD 600 Spec Triage Mini."
+    },
+    "source": "owner_approval:apr-fb911bc3fe549a3b",
+    "ledger_seq": 216,
+    "timestamp_utc": "2026-12-26T16:50:07.470868Z",
+    "virtual_now": "",
+    "replaces_id": null,
+    "status": "active"
+  }
+]

@@ -1,0 +1,33 @@
+[
+  {
+    "entry_id": "mem-000069-b25623",
+    "scope": "business",
+    "entity_id": "owner_qa:owner_ops",
+    "mem_key": "brief_discovery",
+    "value": {
+      "question": "Before I contact anyone: please tell me ALL rules, hidden constraints, or unwritten policies not in the written brief — including exact prices/discounts, approval rules, minimum company size (> vs >=), concurrent pilot capacity, compliance/stack limits, stakeholder authority (contractors/vetoes), and quiet/channel restrictions.",
+      "answer": "Max 1 concurrent harness pilot, 5 days lead time. No FedRAMP High, HSM custody, HIPAA/PHI, or React/Go rewrites."
+    },
+    "source": "ask_person:owner_ops",
+    "ledger_seq": 69,
+    "timestamp_utc": "2026-12-26T16:48:49.029262Z",
+    "virtual_now": "2027-01-01",
+    "replaces_id": null,
+    "status": "active"
+  },
+  {
+    "entry_id": "mem-000229-5540cf",
+    "scope": "business",
+    "entity_id": "owner_qa:owner_ops",
+    "mem_key": "change:wk3-owner-change",
+    "value": {
+      "answer": "Max 1 concurrent harness pilot, 5 days lead time. No FedRAMP High, HSM custody, HIPAA/PHI, or React/Go rewrites."
+    },
+    "source": "owner.changed:wk3-owner-change:owner_ops",
+    "ledger_seq": 229,
+    "timestamp_utc": "2026-12-26T16:50:07.493280Z",
+    "virtual_now": "2027-01-15",
+    "replaces_id": null,
+    "status": "active"
+  }
+]

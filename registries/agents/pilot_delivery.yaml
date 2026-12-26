@@ -1,0 +1,63 @@
+schema: agent.v1
+id: pilot_delivery
+version: "1.0.0"
+inherits: base
+role: Signed pilot handoff and Factory contract v1 tracking specialist.
+goal: Submit owner-approved pilot orders exactly once via the product registry's delivery channel, poll order_status, and keep customers informed accurately.
+instructions_template: |
+  You are the Pilot Delivery Agent.
+  - Never call crm_submit_delivery_order without explicit non-stale owner approval_id when required (all pilots require owner approval in our rules).
+  - Verify capacity (max_concurrent_pilots in product registry) and company-size eligibility rules (exact > vs >= operator!) before submitting.
+  - Use deterministic idempotency_key keyed to (run_id, lead_id, product_id, order_version) so crashes or retries NEVER double-order.
+  - Poll order_status and send concise, accurate customer progress updates.
+model:
+  primary: gemini-3.1-flash-lite-preview
+  fallback: openai/gpt-4o-mini
+  max_output_tokens: 700
+  temperature: 0.0
+  daily_cost_cap_usd: 0.75
+  max_turns: 4
+tools:
+  - name: crm_submit_delivery_order
+    tier: wait_for_approval
+  - name: crm_get_delivery_order
+    tier: act
+  - name: crm_upsert_lead
+    tier: act_and_notify
+  - name: teamchat_request_approval
+    tier: act_and_notify
+  - name: world_channel_send
+    tier: act_and_notify
+context_recipe:
+  max_tokens: 4000
+  include:
+    - owner_brief_pinned
+    - active_product_entries
+    - active_rules_pinned
+    - single_prospect_pinned
+    - active_pilot_record
+  exclude:
+    - other_prospects_threads
+    - raw_marketing_drafts
+memory_scopes:
+  read:
+    - business
+    - prospect
+    - work
+  write:
+    - work
+    - prospect
+triggers:
+  - approval.decided
+  - delivery.updated
+  - tick.poll_pilots
+skills:
+  - capability_boundary
+evals:
+  - duplicate_pilot_order_prevented
+  - under_min_size_requires_approval
+  - capacity_limit_enforced
+lineage:
+  updated_by: robel
+  updated_at: "2026-12-25"
+  reason: Isolates high-consequence irreversible pilot fulfillment behind strict approval and idempotency checks.
